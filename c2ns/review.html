@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>Review queue</title>
+<body style="font-family:system-ui;max-width:900px;margin:24px auto;padding:0 16px">
+<h1>Review queue</h1><div id="q">Loading...</div>
+<script>
+async function load(){
+  const q = await (await fetch('/queue')).json();
+  const el = document.getElementById('q'); el.innerHTML = '';
+  for (const d of q) {
+    const div = document.createElement('div'); div.style.cssText='border:1px solid #ccc;border-radius:12px;padding:12px;margin:12px 0';
+    if (!d.plan) { div.textContent = d.eventId + ': ' + d.status + ' ' + (d.error||''); el.appendChild(div); continue; }
+    const ta = document.createElement('textarea'); ta.style.cssText='width:100%;height:320px;font-family:monospace';
+    ta.value = JSON.stringify(d.plan, null, 2);
+    const b = document.createElement('button'); b.textContent = d.status === 'pending' ? 'Approve' : d.status; b.disabled = d.status !== 'pending';
+    b.onclick = async () => { await fetch('/queue/'+d.id+'/approve',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({plan:JSON.parse(ta.value)})}); load(); };
+    div.innerHTML = '<b>'+d.participant+'</b> '; div.appendChild(ta); div.appendChild(b); el.appendChild(div);
+  }
+}
+load();
+</script>

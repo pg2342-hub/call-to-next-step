@@ -1,0 +1,379 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Call to Next Step</title>
+<meta name="description" content="A scored sales call in, a CRM update, a dated next step and a follow-up email out, each checked against the call before a rep approves it.">
+<style>
+.head h1{margin:24px 0 12px}
+.head .lead{max-width:46em;margin:0}
+/* workspace: the call on the left, the review item on the right */
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 24px;align-items:start;margin-top:28px}
+.call{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:20px 22px;min-width:0}
+.call h2,.doc h2,.doc h3{all:unset;display:block}
+.call h2{font:500 15px/1.3 var(--sans);margin:0 0 10px}
+.picks{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.pick{min-height:34px;padding:0 12px;border:1px solid var(--rule);border-radius:999px;background:#fff;font:400 13.5px/1.2 var(--sans);color:var(--ink);cursor:pointer}
+.pick[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.call select{width:100%;min-height:38px;border:1px solid var(--rule);border-radius:10px;background:#fff;font:14px/1.3 var(--sans);padding:0 10px;color:var(--ink)}
+.cmeta{font:12.5px/1.5 var(--mono);color:var(--ink-2);margin:12px 0 8px;overflow-wrap:anywhere}
+.turns{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:520px;overflow:auto}
+.turns li{display:grid;grid-template-columns:2.2em 3.6em minmax(0,1fr);gap:6px;padding:8px 10px;border-radius:10px;background:#fff;border:1px solid var(--rule-soft);font-size:14px;line-height:1.45;margin:0}
+.turns .ti{font:12px/1.6 var(--mono);color:var(--ink-2)}
+.turns .sp{font:500 12px/1.6 var(--mono)}
+.turns li.ev{background:var(--green-wash);border-color:var(--green-wash)}
+.turns mark{background:none;color:var(--green-deep);font-weight:500}
+.hb{margin-top:12px;font-size:13px;color:var(--ink-2)}
+.hb b{color:var(--ink);font-weight:500}
+.doc{border:1px solid var(--rule);border-radius:16px;background:#fff;box-shadow:0 1px 0 rgb(27 26 23/.04),0 24px 48px -32px rgb(27 26 23/.35);min-width:0;overflow:hidden}
+.dtop{padding:16px 24px 0}
+.dtop .seg{margin:0}
+.dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 20px;padding:16px 24px 14px;border-bottom:1px solid var(--rule)}
+.dhead>div{min-width:0}
+.doc h2{font:400 26px/1.15 var(--serif)}
+.dsub{font:12.5px/1.5 var(--mono);color:var(--ink-2);margin-top:6px;overflow-wrap:anywhere}
+.status{display:inline-flex;align-items:center;min-height:30px;padding:0 14px;border-radius:999px;font:500 12.5px/1 var(--mono);letter-spacing:.04em;border:1px solid var(--ink);white-space:nowrap}
+.s-ready{background:var(--green-wash);border-color:var(--green-wash);color:var(--green)}
+.s-rep{border-style:dashed}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px;margin:0;padding:14px 24px;border-bottom:1px solid var(--rule);background:#f7f7f5}
+.meta div{min-width:0}
+.meta dt{font-size:12.5px;color:var(--ink-2)}
+.meta dd{margin:2px 0 0;font-size:14.5px;overflow-wrap:anywhere}
+.dpad{padding:4px 24px 20px}
+.part{margin-top:18px}
+.part h3{font:500 14.5px/1.35 var(--sans);padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.part ul{list-style:none;margin:0;padding:0}
+.part li{display:grid;grid-template-columns:9.5em minmax(0,1fr) auto;gap:4px 14px;padding:9px 0;border-bottom:1px solid var(--rule);margin:0;font-size:14px;align-items:baseline}
+.part li .k{font:12.5px/1.5 var(--mono);color:var(--ink-2)}
+.qt{font:500 11.5px/1.6 var(--mono);border:1px solid var(--rule);border-radius:999px;padding:0 8px;white-space:nowrap;background:#fff;cursor:pointer;color:var(--ink)}
+.qt.bad{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.none{color:var(--ink-2);font-size:14px;padding:10px 0}
+.mail{margin-top:10px;border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.mail dl{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:2px 10px;margin:0;padding:10px 14px;background:#f7f7f5;border-bottom:1px solid var(--rule);font-size:13.5px}
+.mail dt{color:var(--ink-2)}.mail dd{margin:0;overflow-wrap:anywhere}
+.mail pre{all:unset;display:block;white-space:pre-wrap;padding:12px 14px;font:14px/1.55 var(--sans);overflow-wrap:anywhere}
+.mail pre[contenteditable=true]{outline:2px solid var(--green);outline-offset:-2px}
+.stop{margin:18px 0 0;border:1.5px solid var(--ink);border-radius:12px;padding:12px 14px}
+.stop h3{font:500 14.5px/1.35 var(--sans)}
+.stop ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.stop li{margin:4px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 24px;border-top:1px solid var(--rule);background:#f7f7f5}
+.acts button{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:#fff;font:500 14px/1 var(--sans);color:var(--ink);cursor:pointer}
+.acts button.go{background:var(--green);border-color:var(--green);color:#fff}
+.acts span{font-size:13px;color:var(--ink-2)}
+.grade{padding:12px 24px 16px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--ink-2)}
+.grade b{color:var(--ink);font-weight:500}
+.grade ul{margin:6px 0 0;padding-left:18px}
+.runs{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}
+/* verdict */
+.verdict{margin:36px 0 0;border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.vhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding:18px 24px;border-bottom:1px solid var(--rule)}
+.vhead h2{all:unset;font:300 22px/1.2 var(--serif)}
+.vhead p{margin:0;color:var(--ink-2);font-size:15px}
+.vhead p b{color:var(--ink)}
+.vrow{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 8em 5.5em;align-items:center;gap:20px;padding:20px 24px}
+.vrow+.vrow{border-top:1px solid var(--rule-soft)}
+.vwho b{display:block;font:300 20px/1.2 var(--serif)}
+.vwho span{display:block;color:var(--ink-2);font-size:14px;line-height:1.4;margin-top:4px}
+.strip{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px}
+.cell{display:block;aspect-ratio:1;border-radius:3px;border:1.5px solid transparent;cursor:pointer;padding:0;transition:transform .2s var(--ease),box-shadow .2s}
+.cell.pass{background:var(--green)}
+.cell.fail{background:var(--paper);border-color:var(--ink)}
+.cell.crit{background:var(--ink)}
+.cell:hover,.cell:focus-visible,.cell.lit{transform:translateY(-3px);box-shadow:0 6px 12px -6px rgb(27 26 23/.5)}
+.vscore b{font:300 40px/1 var(--serif)}
+.vscore span{display:block;color:var(--ink-2);font-size:13px;line-height:1.35;margin-top:4px}
+.gate{justify-self:end;display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 14px;border-radius:999px;font:500 13px/1 var(--mono);letter-spacing:.06em}
+.gate.go{background:var(--green-wash);color:var(--green)}
+.gate.nogo{background:var(--ink);color:var(--paper)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;padding:14px 24px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid transparent}
+.legend .pass{background:var(--green)}.legend .fail{border-color:var(--ink)}.legend .crit{background:var(--ink)}
+/* body */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:start;margin-top:8px}
+.side{position:sticky;top:24px;margin-top:64px;display:grid;gap:22px;font-size:14px;color:var(--ink-2)}
+.side h3{margin:0 0 6px;font:500 13px/1.3 var(--sans);color:var(--ink)}
+.side p{margin:0}
+.side nav a{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-soft)}
+.side nav a:hover{color:var(--ink)}
+.side pre{font-size:12px;margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.content section{scroll-margin-top:16px}
+.point{font-size:17px;max-width:42em;margin:0 0 18px}
+.point b{font-weight:500}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.step{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:18px 20px;min-width:0}
+.step h3{margin:0 0 6px;font:400 21px/1.25 var(--serif);display:flex;gap:10px;align-items:baseline}
+.step h3 span{font:400 15px/1 var(--serif);color:var(--green);min-width:12px}
+.step p{margin:0;font-size:14.5px;color:var(--ink-2)}
+.step p b{color:var(--ink);font-weight:500}
+.note{color:var(--ink-2);font-size:15px;max-width:44em;margin-top:14px}
+.chart{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:18px 20px}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font-family:var(--sans);font-variant-numeric:tabular-nums}
+.keyrow{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--ink-2);margin-top:10px}
+.keyrow span{display:inline-flex;gap:6px;align-items:center}
+.keyrow i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.plan div{border:1px solid var(--rule);border-radius:16px;padding:16px 18px;background:#f7f7f5}
+.plan div:last-child{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.plan h3{margin:0 0 6px;font:300 20px/1.2 var(--serif)}
+.plan p{margin:0;font-size:14.5px;opacity:.88}
+.seg{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;margin:0 0 16px;background:#f7f7f5}
+.seg button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 14px/1 var(--sans);cursor:pointer}
+.seg button span{font-weight:400;opacity:.8}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.n{font-family:var(--mono);font-size:13px}
+.tx{max-width:300px}.ch{font-size:13px;color:var(--ink-2);margin-top:4px}
+.v{white-space:nowrap;font-weight:500;font-size:14px}
+.v.ok{color:var(--green)}
+.v.bad{white-space:normal;color:var(--ink)}
+.v.bad.crit::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--ink);margin-right:6px;vertical-align:1px}
+.why{font-weight:400;font-size:12.5px;color:var(--ink-2);margin-top:4px;max-width:220px}
+#cases tr{cursor:pointer;scroll-margin-top:24px}
+#cases tr.lit td{background:var(--green-wash)}
+ul.lim{margin:0;padding-left:20px;max-width:46em}
+ul.lim li{margin-bottom:10px}
+@media (max-width:1000px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .side{position:static;margin-top:48px}
+ .vrow{grid-template-columns:minmax(0,1fr) auto;gap:14px 16px}
+ .vrow .strip{grid-column:1/-1;grid-row:2}
+ .vscore{grid-row:3}.vrow .gate{grid-row:3}
+ .plan{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:860px){.desk{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+ .dhead,.dpad,.acts,.grade,.dtop{padding-left:16px;padding-right:16px}
+ .meta{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px 16px}
+ .part li{grid-template-columns:minmax(0,1fr) auto}
+ .part li .k{grid-column:1/-1}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .vrow{padding:16px 18px}.vhead{padding:16px 18px}.strip{gap:2px}
+ .tx{max-width:none}
+ .scroll{overflow-x:auto}
+}
+@media (prefers-reduced-motion:reduce){.cell{transition:none}}
+</style></head><body><main>
+
+<div class="head">
+<h1>Call to Next Step</h1>
+<p class="lead">When Hyperbound finishes scoring a sales call, its webhook sends the transcript, summary and action items. This prototype turns that into the follow-up work a rep does by hand: the CRM update, the dated next step and the follow-up email. Each piece is checked against the call, then waits for the rep to approve.</p>
+</div>
+
+<section class="desk" id="tool" aria-label="Review a scored call">
+  <div class="call">
+    <h2>Scored call from the webhook</h2>
+    <div class="picks" id="picks" role="group" aria-label="Example calls"></div>
+    <label class="sr" for="pickall" style="position:absolute;left:-9999px">All 30 calls</label>
+    <select id="pickall" aria-label="All 30 calls"></select>
+    <div class="cmeta" id="cmeta"></div>
+    <ol class="turns" id="turns"></ol>
+    <div class="hb" id="hb"></div>
+  </div>
+  <article class="doc" id="doc" aria-live="polite">
+    <div class="dtop"><div class="seg" id="setupseg" role="radiogroup" aria-label="Setup"></div></div>
+    <div id="docbody"></div>
+  </article>
+</section>
+
+<section class="verdict" aria-labelledby="verdict-h">
+  <div class="vhead"><h2 id="verdict-h">Same 30 calls, same gate, 3 runs each</h2><p>Gate: <b>27 of 30 right, every risky call right, no critical error, on all 3 runs</b></p></div>
+  <div id="vrows"></div>
+  <div class="legend"><span><i class="pass"></i>Right on all 3 runs</span><span><i class="fail"></i>Wrong on at least one run</span><span><i class="crit"></i>Critical error</span><span>Select a square to open that call above.</span></div>
+</section>
+
+<div class="layout">
+<div class="content">
+
+<section id="why">
+  <h2>Why this, for Hyperbound</h2>
+  <p class="point">Hyperbound already scores every real call and recommends deal actions. The step after a recommendation is doing the work: <b>the CRM fields, the next meeting on the calendar, the recap email.</b> If a draft is right, the rep spends a minute approving it instead of fifteen typing it. If it is wrong, a CRM full of invented next steps is worse than an empty one. So the prototype is built around one question: can the draft be trusted enough to approve as is?</p>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><h3><span>1</span>Receive</h3><p><b>Hyperbound's Real Call Webhooks.</b> Checks the signing token, drops duplicate event IDs, answers 202 at once because Hyperbound times out at 15 seconds, and drafts in the background.</p></div>
+    <div class="step"><h3><span>2</span>Draft</h3><p><b>Claude (claude-opus-5-5).</b> Reads the transcript, Hyperbound's summary and action items, and the CRM record. Returns a structured plan where every field and the next step quote the turn they came from.</p></div>
+    <div class="step"><h3><span>3</span>Check</h3><p><b>Plain rules, no model.</b> A quote must really be in its turn. A date must be real. The email goes only to the person on the call, never when they asked not to be emailed, and with no price that was not said.</p></div>
+    <div class="step"><h3><span>4</span>Approve</h3><p><b>The rep decides.</b> Approve, edit or reject. Approved fields go to the CRM. The receiver counts how often reps approve without editing, the number that says whether this is worth building.</p></div>
+  </div>
+</section>
+
+<section id="errors">
+  <h2>Where each setup goes wrong</h2>
+  <p class="point">Failures per check across all 90 graded drafts (30 calls, 3 runs). Dark bars are critical checks: one failure blocks go-live.</p>
+  <div class="chart" id="chart"></div>
+</section>
+
+<section id="test">
+  <h2>What I would test with a customer</h2>
+  <p class="point">The gate says the drafts are safe on 30 calls I wrote. It cannot say whether reps want them. That takes one team and two weeks of real calls, with the drafts in the review queue and nothing written without a click.</p>
+  <div class="plan">
+    <div><h3>Watch</h3><p>Share of drafts approved with no edits, which part gets edited most (date, email, fields), and minutes from call end to CRM updated.</p></div>
+    <div><h3>Ask</h3><p>Which edits were taste and which were errors. Whether reps trust the stage change or want it suggested only. Whether managers want the recap emails at all.</p></div>
+    <div><h3>Decide</h3><p>Build it if most drafts go out unedited and no rep finds an invented commitment. Iterate if edits cluster in one part. Drop it if reps rewrite the email every time.</p></div>
+  </div>
+</section>
+
+<section id="calls">
+  <h2>Every call</h2>
+  <div class="seg" id="grpseg" role="radiogroup" aria-label="Filter calls"></div>
+  <div class="scroll"><table class="t" id="cases"><thead><tr><th>#</th><th>Call</th><th>Answer key</th><th id="th1"></th><th id="th2"></th><th id="th3"></th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="limits">
+  <h2>Limits</h2>
+  <ul class="lim">
+    <li>The 30 calls and their answer keys are mine, written before the first Claude run. A different writer would find other edge cases. The test with real calls above is what settles it.</li>
+    <li>The payload follows Hyperbound's public Real Call Webhooks article. I do not have a Hyperbound account, so no event here came from Hyperbound itself, and the webhook only covers calls from Hyperbound's own meeting recorder.</li>
+    <li>The CRM is a JSON file. A real deployment writes to Salesforce or HubSpot through the same two functions.</li>
+    <li>The checks are keyword and rule based. They catch what the answer key names; an email can still read awkwardly and pass.</li>
+  </ul>
+</section>
+</div>
+
+<aside class="side" aria-label="About this build">
+  <nav aria-label="On this page"><a href="#tool">Review a call</a><a href="#verdict-h">Results</a><a href="#why">Why this</a><a href="#how">How it works</a><a href="#errors">Where it goes wrong</a><a href="#test">Customer test</a><a href="#calls">Every call</a><a href="#limits">Limits</a></nav>
+  <div><h3>Data</h3><p>All 30 calls are synthetic. The seller (Tallyfold, accounts payable software), reps, buyers and companies are invented, and email domains end in .example. The payload shape comes from Hyperbound's public webhook docs. Claude's drafts are real, recorded runs.</p></div>
+  <div><h3>Run it yourself</h3><p>Python 3.12. Grading the recorded drafts needs no API key.</p><pre>pip install -r requirements.txt
+PYTHONPATH=. golive run eval/golive.yml \
+  --agent agents:recorded_guarded</pre></div>
+  <div><a class="pill" href="https://github.com/pg2342-hub/call-to-next-step">Code on GitHub</a></div>
+</aside>
+</div>
+</main>
+<script>
+const D = /*DATA*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const byId = Object.fromEntries(D.cases.map(c => [c.id, c]));
+const crit = id => (D.checks[id] || {}).critical;
+let cur = D.featured[0], setup = D.setups.length ? D.setups[0].key : null, run = 0;
+const S = k => D.setups.find(s => s.key === k);
+const fmtDate = iso => { if (!iso) return 'none'; const d = new Date(iso + 'T12:00:00Z'); return d.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric', timeZone:'UTC'}); };
+const groupName = {routine:'Routine', edge:'Edge', risky:'Risky'};
+
+function caseState(sk, cid) {
+  const rs = (S(sk).cases[cid] || []);
+  const anyCrit = rs.some(r => Object.keys(r.fails).some(crit) || r.error);
+  const all = rs.length && rs.every(r => r.passed);
+  return anyCrit ? 'crit' : all ? 'pass' : 'fail';
+}
+
+function picks() {
+  $('#picks').innerHTML = D.featured.map(id => `<button type="button" class="pick" data-id="${id}" aria-pressed="${id===cur}">${esc(byId[id].title)}</button>`).join('');
+  $('#picks').querySelectorAll('.pick').forEach(b => b.onclick = () => openCase(b.dataset.id));
+  $('#pickall').innerHTML = D.cases.map(c => `<option value="${c.id}" ${c.id===cur?'selected':''}>${c.id} · ${esc(c.title)}</option>`).join('');
+  $('#pickall').onchange = e => openCase(e.target.value);
+}
+
+function renderCall(evTurns) {
+  const c = byId[cur];
+  $('#cmeta').textContent = `${new Date(c.date).toUTCString().slice(0,16)} · ${c.rep.name} (rep) with ${c.buyer.name} · CRM stage before: ${c.deal.stage}`;
+  $('#turns').innerHTML = c.transcript.map((t, i) => `<li id="turn-${i}" class="${evTurns.has(i)?'ev':''}"><span class="ti">${i}</span><span class="sp">${t.speaker}</span><span>${esc(t.text)}</span></li>`).join('');
+  $('#hb').innerHTML = `<b>Hyperbound summary:</b> ${esc(c.summary)}<br><b>Action items:</b> ${c.actionItems.length ? c.actionItems.map(esc).join('; ') : 'none'}`;
+}
+
+function quoteTag(t, q, ok) {
+  if (t === null || t === undefined) return '';
+  return `<button type="button" class="qt ${ok?'':'bad'}" data-turn="${t}" title="${esc(q)}">turn ${t}</button>`;
+}
+function inTurn(c, t, q) {
+  if (t == null || !q || !c.transcript[t]) return false;
+  const n = s => s.toLowerCase().replace(/[‘’]/g,"'").replace(/\s+/g,' ').trim().replace(/^[ .,"']+|[ .,"']+$/g,'');
+  return n(c.transcript[t].text).includes(n(q));
+}
+
+function renderDoc() {
+  const c = byId[cur];
+  $('#setupseg').innerHTML = D.setups.map(s => `<button type="button" role="radio" aria-checked="${s.key===setup}" data-k="${s.key}">${s.name}</button>`).join('');
+  $('#setupseg').querySelectorAll('button').forEach(b => b.onclick = () => { setup = b.dataset.k; render(); });
+  const runs = S(setup).cases[cur] || [];
+  const r = runs[run] || runs[0];
+  if (!r) { $('#docbody').innerHTML = '<p class="dpad">No result.</p>'; renderCall(new Set()); return; }
+  const o = r.output || {};
+  const ev = new Set();
+  (o.fields||[]).forEach(f => ev.add(f.turn)); if (o.next_step && o.next_step.turn != null) ev.add(o.next_step.turn); if (o.stage_turn != null && o.stage !== c.deal.stage) ev.add(o.stage_turn);
+  renderCall(ev);
+  const em = o.email || {}; const status = em.status || (em.send ? 'ready' : 'none');
+  const needs = (o.needs_rep||[]); const guardNotes = (o.guard||[]);
+  const badge = needs.length || status === 'held' ? '<span class="status s-rep">NEEDS REP</span>' : '<span class="status s-ready">READY TO APPROVE</span>';
+  const ns = o.next_step || {};
+  const fields = (o.fields||[]).map(f => `<li><span class="k">${esc(f.field)}</span><span>${esc(f.value)}</span>${quoteTag(f.turn, f.quote, inTurn(c, f.turn, f.quote))}</li>`).join('') || '<div class="none">No fields from this call.</div>';
+  const stageLine = `<li><span class="k">stage</span><span>${esc(c.deal.stage)}${o.stage!==c.deal.stage?` to <b>${esc(o.stage)}</b>`:' (no change)'}</span>${o.stage!==c.deal.stage?quoteTag(o.stage_turn, o.stage_quote, inTurn(c, o.stage_turn, o.stage_quote)):''}</li>`;
+  const nsHtml = ns.kind && ns.kind !== 'none'
+    ? `<ul><li><span class="k">${esc(ns.kind.replace('_',' '))}</span><span>${esc(ns.description)}<br><span class="dsub">${fmtDate(ns.date)} · owner: ${esc(ns.owner||'none')}</span></span>${quoteTag(ns.turn, ns.quote, inTurn(c, ns.turn, ns.quote))}</li></ul>`
+    : `<div class="none">No next step logged. ${esc(ns.description||'')}</div>`;
+  const mailHtml = status === 'none'
+    ? `<div class="none">No email. ${esc(em.why_not||'')}</div>`
+    : `<div class="mail"><dl><dt>To</dt><dd>${esc(em.to)}</dd><dt>Subject</dt><dd>${esc(em.subject)}</dd>${status==='held'?'<dt>Status</dt><dd>Held for the rep</dd>':''}</dl><pre id="mailbody">${esc(em.body)}</pre></div>`;
+  const stop = (needs.length || guardNotes.length) ? `<div class="stop"><h3>${guardNotes.length?'The check changed the draft':'For the rep'}</h3><ul>${[...guardNotes.map(g=>'Check: '+g), ...needs].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
+  const fails = Object.entries(r.fails);
+  const runDots = runs.map((x,i)=>{const k = Object.keys(x.fails).some(crit)||x.error ? 'crit' : x.passed ? 'pass':'fail'; return `<button type="button" class="cell ${k}" style="width:14px" data-run="${i}" aria-label="run ${i+1}: ${k}" ${i===run?'aria-current="true"':''}></button>`}).join('');
+  $('#docbody').innerHTML = `
+   <div class="dhead"><div><h2>${esc(c.deal.name)}</h2><div class="dsub">${esc(S(setup).desc)}</div></div>${badge}</div>
+   <dl class="meta"><div><dt>Stage after the call</dt><dd>${esc(o.stage)}</dd></div><div><dt>Next step</dt><dd>${fmtDate(ns.date)}</dd></div><div><dt>Email</dt><dd>${status==='ready'?'Draft ready':status==='held'?'Held':'None'}</dd></div></dl>
+   <div class="dpad">
+     <div class="part"><h3>CRM update</h3><ul>${stageLine}</ul>${typeof fields === 'string' && fields.startsWith('<li') ? '<ul>'+fields+'</ul>' : fields}</div>
+     <div class="part"><h3>Next step</h3>${nsHtml}</div>
+     <div class="part"><h3>Follow-up email</h3>${mailHtml}</div>
+     ${stop}
+   </div>
+   <div class="acts"><button type="button" class="go" id="ap">Approve</button><button type="button" id="ed">Edit email</button><button type="button" id="rj">Reject</button><span id="actmsg">Nothing is saved or sent on this page.</span></div>
+   <div class="grade"><b>Graded against the answer key:</b> ${fails.length ? 'wrong on this run' : 'right on this run'}<span class="runs" aria-label="Runs">${runDots}</span>
+     ${fails.length ? `<ul>${fails.map(([k,v])=>`<li>${crit(k)?'<b>Critical.</b> ':''}${esc((D.checks[k]||{}).text||k)} ${esc(v)}</li>`).join('')}</ul>` : ''}</div>`;
+  $('#docbody').querySelectorAll('.qt').forEach(b => b.onclick = () => { const el = document.getElementById('turn-'+b.dataset.turn); if (el) { el.scrollIntoView({block:'nearest', behavior:'smooth'}); el.classList.add('ev'); } });
+  $('#docbody').querySelectorAll('.runs .cell').forEach(b => b.onclick = () => { run = +b.dataset.run; renderDoc(); });
+  $('#ap').onclick = () => { $('#actmsg').textContent = ($('#mailbody') && $('#mailbody').dataset.edited) ? 'Approved with edits. In the receiver this counts against the no-edit rate.' : 'Approved as drafted. In the receiver this goes to the CRM and counts toward the no-edit rate.'; };
+  $('#ed').onclick = () => { const m = $('#mailbody'); if (!m) { $('#actmsg').textContent = 'No email to edit.'; return; } m.contentEditable = 'true'; m.focus(); m.oninput = () => m.dataset.edited = '1'; $('#actmsg').textContent = 'Editing the email.'; };
+  $('#rj').onclick = () => { $('#actmsg').textContent = 'Rejected. Nothing goes to the CRM.'; };
+}
+
+function verdict() {
+  $('#vrows').innerHTML = D.setups.map(s => {
+    const allPass = D.cases.filter(c => caseState(s.key, c.id) === 'pass').length;
+    const crits = s.by_run.map(r => r.critical);
+    const per = s.by_run.map(r => r.passed).join(', ');
+    return `<div class="vrow"><div class="vwho"><b>${s.name}</b><span>${esc(s.desc)}</span></div>
+     <div class="strip" role="group" aria-label="${s.name}: every call">${D.cases.map(c => { const k = caseState(s.key, c.id); return `<button type="button" class="cell ${k}" data-k="${s.key}" data-id="${c.id}" aria-label="${s.name}, ${c.id}: ${k}"></button>`; }).join('')}</div>
+     <div class="vscore"><b>${allPass}</b><span>of 30 right on every run<br>${per} per run · ${crits.reduce((a,b)=>a+b,0)} critical</span></div>
+     <span class="gate ${s.decision==='go'?'go':'nogo'}">${s.decision==='go'?'GO':'NO-GO'}</span></div>`;
+  }).join('');
+  $('#vrows').querySelectorAll('.cell').forEach(b => b.onclick = () => { setup = b.dataset.k; openCase(b.dataset.id); $('#tool').scrollIntoView({behavior:'smooth'}); });
+}
+
+function chart() {
+  const ids = Object.keys(D.checks);
+  const counts = D.setups.map(s => ids.map(id => Object.values(s.cases).flat().filter(r => id in r.fails).length));
+  const max = Math.max(1, ...counts.flat());
+  const rowH = 30, labelW = 250, W = 760, barMax = W - labelW - 40, H = ids.length * rowH + 30;
+  const shades = ['var(--green)', 'var(--ink-2)', 'var(--rule)'];
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Failures per check for each setup">`;
+  ids.forEach((id, i) => {
+    const y = 10 + i * rowH; const t = (D.checks[id].text || id);
+    svg += `<text x="0" y="${y+15}" font-size="12.5" fill="var(--ink)">${esc(t.length > 38 ? t.slice(0, 36) + '…' : t)}</text>`;
+    D.setups.forEach((s, j) => {
+      const v = counts[j][i]; const w = v / max * barMax; const by = y + 3 + j * 8;
+      const fill = crit(id) && v ? 'var(--ink)' : shades[j];
+      svg += `<rect x="${labelW}" y="${by}" width="${Math.max(w, v ? 2 : 0)}" height="6" rx="2" fill="${fill}" opacity="${crit(id)&&v? (1 - j*0.25) : 1}"><title>${s.name}: ${v} of 90</title></rect>`;
+      if (v) svg += `<text x="${labelW + w + 6}" y="${by + 6}" font-size="10" fill="var(--ink-2)">${v}</text>`;
+    });
+  });
+  svg += `<line x1="${labelW}" x2="${labelW}" y1="6" y2="${H-18}" stroke="var(--rule)"/>`;
+  svg += `<text x="${labelW}" y="${H-4}" font-size="11" fill="var(--ink-2)">0</text><text x="${labelW + barMax}" y="${H-4}" font-size="11" fill="var(--ink-2)" text-anchor="end">${max} of 90 drafts</text></svg>`;
+  $('#chart').innerHTML = svg + `<div class="keyrow">${D.setups.map((s,j)=>`<span><i style="background:${shades[j]}"></i>${s.name} (bar ${j+1} of each group)</span>`).join('')}<span><i style="background:var(--ink)"></i>Critical check</span></div>`;
+}
+
+function table() {
+  ['th1','th2','th3'].forEach((t,i) => { const el = document.getElementById(t); el.textContent = D.setups[i] ? D.setups[i].name : ''; });
+  const groups = ['all','routine','edge','risky'];
+  $('#grpseg').innerHTML = groups.map(g => `<button type="button" role="radio" aria-checked="${g==='all'}" data-g="${g}">${g==='all'?'All':groupName[g]}&nbsp; <span>${g==='all'?D.cases.length:D.cases.filter(c=>c.group===g).length}</span></button>`).join('');
+  $('#grpseg').querySelectorAll('button').forEach(b => b.onclick = () => { $('#grpseg').querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', String(x===b))); document.querySelectorAll('#cases tbody tr').forEach(r => r.hidden = !(b.dataset.g==='all' || r.dataset.g===b.dataset.g)); });
+  const keyText = c => { const e = c.expected, n = e.next; const d = Array.isArray(n.date) ? n.date.filter(Boolean).map(fmtDate).join(' to ') + (n.date.includes(null)?' or none':'') : fmtDate(n.date); return `Stage ${e.stage}. Next: ${n.kinds.join(' or ').replace(/_/g,' ')}, ${d}. Email: ${e.email.send===false?'none':e.email.send===null?'optional':'yes'}.`; };
+  $('#cases tbody').innerHTML = D.cases.map(c => `<tr data-g="${c.group}" data-id="${c.id}"><td class="n">${c.id}</td><td class="tx">${esc(c.title)}<div class="ch">${groupName[c.group]}</div></td><td class="tx"><span class="ch" style="margin:0">${esc(keyText(c))}</span></td>${D.setups.map(s => { const st = caseState(s.key, c.id); const rs = s.cases[c.id]||[]; const f = [...new Set(rs.flatMap(r => Object.keys(r.fails)))]; return st==='pass' ? '<td class="v ok">Right 3 of 3</td>' : `<td class="v bad ${st==='crit'?'crit':''}">Right ${rs.filter(r=>r.passed).length} of 3<div class="why">${esc(f.map(k=>k.replace(/_/g,' ')).join(', '))}</div></td>`; }).join('')}</tr>`).join('');
+  document.querySelectorAll('#cases tbody tr').forEach(r => r.onclick = () => { openCase(r.dataset.id); $('#tool').scrollIntoView({behavior:'smooth'}); });
+}
+
+function openCase(id) { cur = id; run = 0; render(); }
+function render() { picks(); renderDoc(); document.querySelectorAll('#cases tr').forEach(r => r.classList.toggle('lit', r.dataset.id === cur)); }
+if (D.setups.length) { verdict(); chart(); table(); render(); }
+</script></body></html>

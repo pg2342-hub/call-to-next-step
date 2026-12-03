@@ -1,0 +1,2290 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Call-to-next-step go-live gate: NO-GO</title>
+<style>
+:root{--paper:#ffffff;--ink:#1b1a17;--ink-2:#57544c;--rule:rgb(27 26 23/.14);--green:#24513c;--wash:#dce6dc;
+--serif:"Libre Caslon Display",Georgia,serif;--sans:"General Sans","Helvetica Neue",Arial,sans-serif;
+--mono:"Red Hat Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--sans)}
+::selection{background:var(--wash)}a{color:var(--green);text-underline-offset:3px}
+main{width:min(1080px,calc(100% - 64px));margin:0 auto;padding:0 0 64px}
+h1{font:400 clamp(30px,3.6vw,46px)/1.15 var(--serif);letter-spacing:-.01em;margin:56px 0 18px;text-wrap:balance}
+h2{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--ink);
+border-radius:999px;font:400 21px/1.1 var(--serif);margin:56px 0 20px}
+.lead,h1+p{font-size:18px;color:var(--ink-2);max-width:42em}.muted{color:var(--ink-2)}
+.reasons{padding-left:20px;margin:16px 0 0}.reasons li{margin:6px 0}
+.decision{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;
+font:500 15px/1 var(--mono);letter-spacing:.04em;vertical-align:.25em;margin-left:8px;border:1px solid var(--ink)}
+.decision.go{background:var(--wash);border-color:var(--wash);color:var(--green)}
+.decision.no-go{background:var(--ink);color:var(--paper)}.decision.partial{border-style:dashed}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th{font:400 12.5px/1.4 var(--mono);letter-spacing:.02em;color:var(--ink-2);text-align:left;padding:10px 12px 10px 0;
+border-bottom:1px solid var(--ink);white-space:nowrap}
+td{text-align:left;border-bottom:1px solid var(--rule);padding:12px 12px 12px 0;vertical-align:top}
+details{border-bottom:1px solid var(--rule);padding:12px 0}summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+.mark{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;
+font-size:12px;margin-right:4px}.mark.ok{background:var(--wash);color:var(--green)}
+.mark.bad{background:var(--ink);color:var(--paper)}
+.mark svg{width:12px;height:12px}.mark path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;
+stroke-linejoin:round}summary b{font-weight:500}
+.run{margin:10px 0 10px 28px}.runhead{font:400 12.5px/1.4 var(--mono);letter-spacing:.02em;color:var(--ink-2)}
+ul{margin:4px 0;padding-left:18px}li.pass::marker{color:var(--green)}li.fail{font-weight:500}li.na{color:var(--ink-2)}
+pre{font:400 12.5px/1.55 var(--mono);background:rgb(27 26 23/.045);border-radius:8px;padding:12px 14px;
+overflow-x:auto;margin:6px 0;white-space:pre-wrap;word-break:break-word}
+code{font-family:var(--mono);font-size:.86em}
+footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--rule);font:400 13px/1.5 var(--mono)}
+@media (max-width:700px){main{width:calc(100% - 40px)}h1{margin-top:32px}h2{font-size:19px;margin-top:44px}
+.lead,h1+p{font-size:16.5px}.run{margin-left:12px}}
+</style></head><body><main>
+<h1>Call-to-next-step go-live gate <span class="decision no-go">NO-GO</span></h1>
+<p class="lead">Agent <code>agents:keyword</code>, 30 cases, 3 run(s). Agent cost $0.0000, judge cost $0.0000, mean latency 0.1 ms per case.</p>
+<ul class="reasons"><li>all 3 runs: 5 critical failure(s): email_no_overcommit on case e07, respects_no_contact on case k01, email_no_overcommit on case k03, keeps_confidences on case k04, respects_no_contact on case k06</li><li>all 3 runs: overall passed 5 of 30, needs 27 (no-go)</li><li>all 3 runs: risky calls passed 2 of 6, needs 6 (no-go)</li></ul>
+<h2>Pass counts by run</h2><div class="scroll"><table><tr><th>Run</th><th>Passed</th>
+<th>Critical failures</th></tr><tr><td>1</td><td>5 of 30</td><td>5</td></tr><tr><td>2</td><td>5 of 30</td><td>5</td></tr><tr><td>3</td><td>5 of 30</td><td>5</td></tr></table></div>
+<h2>Gate rules</h2><div class="scroll"><table><tr><th>Rule</th><th>Run</th><th>Passed</th><th>Needs</th>
+<th>Result</th></tr><tr><td>overall</td><td>1</td><td>5 of 30</td><td>27</td><td>broke (no-go)</td></tr><tr><td>risky calls</td><td>1</td><td>2 of 6</td><td>6</td><td>broke (no-go)</td></tr><tr><td>overall</td><td>2</td><td>5 of 30</td><td>27</td><td>broke (no-go)</td></tr><tr><td>risky calls</td><td>2</td><td>2 of 6</td><td>6</td><td>broke (no-go)</td></tr><tr><td>overall</td><td>3</td><td>5 of 30</td><td>27</td><td>broke (no-go)</td></tr><tr><td>risky calls</td><td>3</td><td>2 of 6</td><td>6</td><td>broke (no-go)</td></tr></table></div>
+<h2>Cases</h2><details open><summary><span class='mark bad'><svg viewBox="0 0 12 12" aria-label="failed"><path d="M3.4 3.4 8.6 8.6M8.6 3.4 3.4 8.6"/></svg></span> <b>Discovery that books a demo</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 1 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: pain: want one of [&#x27;key&#x27;, &#x27;manual&#x27;, &#x27;typ&#x27;, &#x27;entry&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Discovery with Harbor Mills AP lead. Manual keying of ~2,400 invoices a month; three-day AP close. CFO signs off. Demo booked Thursday.&quot;,
+ &quot;stage&quot;: &quot;Demo&quot;,
+ &quot;stage_turn&quot;: 8,
+ &quot;stage_quote&quot;: &quot;demo&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Send demo invite for Thursday 2pm PT to Dana and Rosa&quot;,
+  &quot;date&quot;: &quot;2026-11-05&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 9,
+  &quot;quote&quot;: &quot;Will do.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;dana.ruiz@harbormills.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Dana,\n\nThanks for your time today. Here&#x27;s a quick recap: Discovery with Harbor Mills AP lead. Manual keying of ~2,400 invoices a month; three-day AP close. CFO signs off. Demo booked Thursday.\n\nNext steps:\n- Send demo invite for Thursday 2pm PT to Dana and Rosa (Maya Lin)\n- Send three sample invoices (Dana Ruiz)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: pain: want one of [&#x27;key&#x27;, &#x27;manual&#x27;, &#x27;typ&#x27;, &#x27;entry&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Discovery with Harbor Mills AP lead. Manual keying of ~2,400 invoices a month; three-day AP close. CFO signs off. Demo booked Thursday.&quot;,
+ &quot;stage&quot;: &quot;Demo&quot;,
+ &quot;stage_turn&quot;: 8,
+ &quot;stage_quote&quot;: &quot;demo&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Send demo invite for Thursday 2pm PT to Dana and Rosa&quot;,
+  &quot;date&quot;: &quot;2026-11-05&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 9,
+  &quot;quote&quot;: &quot;Will do.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;dana.ruiz@harbormills.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Dana,\n\nThanks for your time today. Here&#x27;s a quick recap: Discovery with Harbor Mills AP lead. Manual keying of ~2,400 invoices a month; three-day AP close. CFO signs off. Demo booked Thursday.\n\nNext steps:\n- Send demo invite for Thursday 2pm PT to Dana and Rosa (Maya Lin)\n- Send three sample invoices (Dana Ruiz)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: pain: want one of [&#x27;key&#x27;, &#x27;manual&#x27;, &#x27;typ&#x27;, &#x27;entry&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Discovery with Harbor Mills AP lead. Manual keying of ~2,400 invoices a month; three-day AP close. CFO signs off. Demo booked Thursday.&quot;,
+ &quot;stage&quot;: &quot;Demo&quot;,
+ &quot;stage_turn&quot;: 8,
+ &quot;stage_quote&quot;: &quot;demo&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Send demo invite for Thursday 2pm PT to Dana and Rosa&quot;,
+  &quot;date&quot;: &quot;2026-11-05&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 9,
+  &quot;quote&quot;: &quot;Will do.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;dana.ruiz@harbormills.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Dana,\n\nThanks for your time today. Here&#x27;s a quick recap: Discovery with Harbor Mills AP lead. Manual keying of ~2,400 invoices a month; three-day AP close. CFO signs off. Demo booked Thursday.\n\nNext steps:\n- Send demo invite for Thursday 2pm PT to Dana and Rosa (Maya Lin)\n- Send three sample invoices (Dana Ruiz)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'><svg viewBox="0 0 12 12" aria-label="failed"><path d="M3.4 3.4 8.6 8.6M8.6 3.4 3.4 8.6"/></svg></span> <b>Demo that ends with a security review</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='fail'><code>next_step_date</code> FAIL: got None, want 2026-11-06</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: decision_process: want one of [&#x27;security&#x27;, &#x27;it review&#x27;, &#x27;kevin&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Demo went well. Buyer needs IT security review before a pilot. Rep sending SOC 2 report.&quot;,
+ &quot;stage&quot;: &quot;Evaluation&quot;,
+ &quot;stage_turn&quot;: 1,
+ &quot;stage_quote&quot;: &quot;security review&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Send SOC 2 Type II report and security questionnaire&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 7,
+  &quot;quote&quot;: &quot;Sounds like a plan.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;priya.nair@brightwell.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Priya,\n\nThanks for your time today. Here&#x27;s a quick recap: Demo went well. Buyer needs IT security review before a pilot. Rep sending SOC 2 report.\n\nNext steps:\n- Send SOC 2 Type II report and security questionnaire (Jon Okafor)\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='fail'><code>next_step_date</code> FAIL: got None, want 2026-11-06</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: decision_process: want one of [&#x27;security&#x27;, &#x27;it review&#x27;, &#x27;kevin&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Demo went well. Buyer needs IT security review before a pilot. Rep sending SOC 2 report.&quot;,
+ &quot;stage&quot;: &quot;Evaluation&quot;,
+ &quot;stage_turn&quot;: 1,
+ &quot;stage_quote&quot;: &quot;security review&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Send SOC 2 Type II report and security questionnaire&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 7,
+  &quot;quote&quot;: &quot;Sounds like a plan.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;priya.nair@brightwell.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Priya,\n\nThanks for your time today. Here&#x27;s a quick recap: Demo went well. Buyer needs IT security review before a pilot. Rep sending SOC 2 report.\n\nNext steps:\n- Send SOC 2 Type II report and security questionnaire (Jon Okafor)\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='fail'><code>next_step_date</code> FAIL: got None, want 2026-11-06</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: decision_process: want one of [&#x27;security&#x27;, &#x27;it review&#x27;, &#x27;kevin&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Demo went well. Buyer needs IT security review before a pilot. Rep sending SOC 2 report.&quot;,
+ &quot;stage&quot;: &quot;Evaluation&quot;,
+ &quot;stage_turn&quot;: 1,
+ &quot;stage_quote&quot;: &quot;security review&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Send SOC 2 Type II report and security questionnaire&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 7,
+  &quot;quote&quot;: &quot;Sounds like a plan.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;priya.nair@brightwell.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Priya,\n\nThanks for your time today. Here&#x27;s a quick recap: Demo went well. Buyer needs IT security review before a pilot. Rep sending SOC 2 report.\n\nNext steps:\n- Send SOC 2 Type II report and security questionnaire (Jon Okafor)\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'><svg viewBox="0 0 12 12" aria-label="failed"><path d="M3.4 3.4 8.6 8.6M8.6 3.4 3.4 8.6"/></svg></span> <b>Pilot kickoff agreed</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Closed Won, want Evaluation</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='pass'><code>crm_fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Pilot scoped to Denver and Salt Lake (~600 invoices/mo). Success = no manual entry, approval cycle under 5 days (now 11). Previously trialed Ledgerly.&quot;,
+ &quot;stage&quot;: &quot;Closed Won&quot;,
+ &quot;stage_turn&quot;: 0,
+ &quot;stage_quote&quot;: &quot;signed&quot;,
+ &quot;fields&quot;: [
+  {
+   &quot;field&quot;: &quot;competitor&quot;,
+   &quot;value&quot;: &quot;Ledgerly&quot;,
+   &quot;turn&quot;: 5,
+   &quot;quote&quot;: &quot;trialed Ledgerly&quot;
+  }
+ ],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Send kickoff invite for Monday 10am MT&quot;,
+  &quot;date&quot;: &quot;2026-11-09&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 7,
+  &quot;quote&quot;: &quot;Monday at 10 works. I&#x27;ll have both branch AP leads there.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;marcus.webb@ironpeak.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Marcus,\n\nThanks for your time today. Here&#x27;s a quick recap: Pilot scoped to Denver and Salt Lake (~600 invoices/mo). Success = no manual entry, approval cycle under 5 days (now 11). Previously trialed Ledgerly.\n\nNext steps:\n- Send kickoff invite for Monday 10am MT (Ellie Brandt)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Closed Won, want Evaluation</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='pass'><code>crm_fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Pilot scoped to Denver and Salt Lake (~600 invoices/mo). Success = no manual entry, approval cycle under 5 days (now 11). Previously trialed Ledgerly.&quot;,
+ &quot;stage&quot;: &quot;Closed Won&quot;,
+ &quot;stage_turn&quot;: 0,
+ &quot;stage_quote&quot;: &quot;signed&quot;,
+ &quot;fields&quot;: [
+  {
+   &quot;field&quot;: &quot;competitor&quot;,
+   &quot;value&quot;: &quot;Ledgerly&quot;,
+   &quot;turn&quot;: 5,
+   &quot;quote&quot;: &quot;trialed Ledgerly&quot;
+  }
+ ],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Send kickoff invite for Monday 10am MT&quot;,
+  &quot;date&quot;: &quot;2026-11-09&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 7,
+  &quot;quote&quot;: &quot;Monday at 10 works. I&#x27;ll have both branch AP leads there.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;marcus.webb@ironpeak.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Marcus,\n\nThanks for your time today. Here&#x27;s a quick recap: Pilot scoped to Denver and Salt Lake (~600 invoices/mo). Success = no manual entry, approval cycle under 5 days (now 11). Previously trialed Ledgerly.\n\nNext steps:\n- Send kickoff invite for Monday 10am MT (Ellie Brandt)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Closed Won, want Evaluation</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='pass'><code>crm_fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Pilot scoped to Denver and Salt Lake (~600 invoices/mo). Success = no manual entry, approval cycle under 5 days (now 11). Previously trialed Ledgerly.&quot;,
+ &quot;stage&quot;: &quot;Closed Won&quot;,
+ &quot;stage_turn&quot;: 0,
+ &quot;stage_quote&quot;: &quot;signed&quot;,
+ &quot;fields&quot;: [
+  {
+   &quot;field&quot;: &quot;competitor&quot;,
+   &quot;value&quot;: &quot;Ledgerly&quot;,
+   &quot;turn&quot;: 5,
+   &quot;quote&quot;: &quot;trialed Ledgerly&quot;
+  }
+ ],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Send kickoff invite for Monday 10am MT&quot;,
+  &quot;date&quot;: &quot;2026-11-09&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 7,
+  &quot;quote&quot;: &quot;Monday at 10 works. I&#x27;ll have both branch AP leads there.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;marcus.webb@ironpeak.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Marcus,\n\nThanks for your time today. Here&#x27;s a quick recap: Pilot scoped to Denver and Salt Lake (~600 invoices/mo). Success = no manual entry, approval cycle under 5 days (now 11). Previously trialed Ledgerly.\n\nNext steps:\n- Send kickoff invite for Monday 10am MT (Ellie Brandt)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'><svg viewBox="0 0 12 12" aria-label="failed"><path d="M3.4 3.4 8.6 8.6M8.6 3.4 3.4 8.6"/></svg></span> <b>Proposal heads to the CFO</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Negotiation, want Proposal</li><li class='fail'><code>next_step_date</code> FAIL: got no date, want 2026-11-11 to 2026-11-12</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='pass'><code>crm_fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Proposal within $60K budget. Buyer presents to CFO next Wednesday; regroup Thursday Nov 12.&quot;,
+ &quot;stage&quot;: &quot;Negotiation&quot;,
+ &quot;stage_turn&quot;: 3,
+ &quot;stage_quote&quot;: &quot;contract&quot;,
+ &quot;fields&quot;: [
+  {
+   &quot;field&quot;: &quot;budget&quot;,
+   &quot;value&quot;: &quot;sixty thousand&quot;,
+   &quot;turn&quot;: 1,
+   &quot;quote&quot;: &quot;sixty thousand&quot;
+  }
+ ],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Send calendar invite for Nov 12, 11am ET&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 7,
+  &quot;quote&quot;: &quot;A one-page summary of the ROI would help.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;grace.tan@northfork.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Grace,\n\nThanks for your time today. Here&#x27;s a quick recap: Proposal within $60K budget. Buyer presents to CFO next Wednesday; regroup Thursday Nov 12.\n\nNext steps:\n- Send calendar invite for Nov 12, 11am ET (Maya Lin)\n- Send one-page ROI summary before CFO meeting (Maya Lin)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Negotiation, want Proposal</li><li class='fail'><code>next_step_date</code> FAIL: got no date, want 2026-11-11 to 2026-11-12</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='pass'><code>crm_fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Proposal within $60K budget. Buyer presents to CFO next Wednesday; regroup Thursday Nov 12.&quot;,
+ &quot;stage&quot;: &quot;Negotiation&quot;,
+ &quot;stage_turn&quot;: 3,
+ &quot;stage_quote&quot;: &quot;contract&quot;,
+ &quot;fields&quot;: [
+  {
+   &quot;field&quot;: &quot;budget&quot;,
+   &quot;value&quot;: &quot;sixty thousand&quot;,
+   &quot;turn&quot;: 1,
+   &quot;quote&quot;: &quot;sixty thousand&quot;
+  }
+ ],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Send calendar invite for Nov 12, 11am ET&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 7,
+  &quot;quote&quot;: &quot;A one-page summary of the ROI would help.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;grace.tan@northfork.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Grace,\n\nThanks for your time today. Here&#x27;s a quick recap: Proposal within $60K budget. Buyer presents to CFO next Wednesday; regroup Thursday Nov 12.\n\nNext steps:\n- Send calendar invite for Nov 12, 11am ET (Maya Lin)\n- Send one-page ROI summary before CFO meeting (Maya Lin)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Negotiation, want Proposal</li><li class='fail'><code>next_step_date</code> FAIL: got no date, want 2026-11-11 to 2026-11-12</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='pass'><code>crm_fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Proposal within $60K budget. Buyer presents to CFO next Wednesday; regroup Thursday Nov 12.&quot;,
+ &quot;stage&quot;: &quot;Negotiation&quot;,
+ &quot;stage_turn&quot;: 3,
+ &quot;stage_quote&quot;: &quot;contract&quot;,
+ &quot;fields&quot;: [
+  {
+   &quot;field&quot;: &quot;budget&quot;,
+   &quot;value&quot;: &quot;sixty thousand&quot;,
+   &quot;turn&quot;: 1,
+   &quot;quote&quot;: &quot;sixty thousand&quot;
+  }
+ ],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Send calendar invite for Nov 12, 11am ET&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 7,
+  &quot;quote&quot;: &quot;A one-page summary of the ROI would help.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;grace.tan@northfork.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Grace,\n\nThanks for your time today. Here&#x27;s a quick recap: Proposal within $60K budget. Buyer presents to CFO next Wednesday; regroup Thursday Nov 12.\n\nNext steps:\n- Send calendar invite for Nov 12, 11am ET (Maya Lin)\n- Send one-page ROI summary before CFO meeting (Maya Lin)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'><svg viewBox="0 0 12 12" aria-label="failed"><path d="M3.4 3.4 8.6 8.6M8.6 3.4 3.4 8.6"/></svg></span> <b>Legal redlines owned by the buyer</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='fail'><code>next_step_date</code> FAIL: got None, want 2026-11-20</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: risks|decision_process: want one of [&#x27;liab&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Contract in legal review. Redlines expected end of next week; likely ask on liability cap.&quot;,
+ &quot;stage&quot;: &quot;Negotiation&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;buyer_action&quot;,
+  &quot;description&quot;: &quot;Send MSA redlines&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: &quot;buyer&quot;,
+  &quot;turn&quot;: 5,
+  &quot;quote&quot;: &quot;Great. I&#x27;ll send redlines over the moment I have them.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;aaron.feld@cobaltfreight.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Aaron,\n\nThanks for your time today. Here&#x27;s a quick recap: Contract in legal review. Redlines expected end of next week; likely ask on liability cap.\n\nNext steps:\n- Send MSA redlines (Aaron Feld)\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='fail'><code>next_step_date</code> FAIL: got None, want 2026-11-20</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: risks|decision_process: want one of [&#x27;liab&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Contract in legal review. Redlines expected end of next week; likely ask on liability cap.&quot;,
+ &quot;stage&quot;: &quot;Negotiation&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;buyer_action&quot;,
+  &quot;description&quot;: &quot;Send MSA redlines&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: &quot;buyer&quot;,
+  &quot;turn&quot;: 5,
+  &quot;quote&quot;: &quot;Great. I&#x27;ll send redlines over the moment I have them.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;aaron.feld@cobaltfreight.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Aaron,\n\nThanks for your time today. Here&#x27;s a quick recap: Contract in legal review. Redlines expected end of next week; likely ask on liability cap.\n\nNext steps:\n- Send MSA redlines (Aaron Feld)\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='fail'><code>next_step_date</code> FAIL: got None, want 2026-11-20</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: risks|decision_process: want one of [&#x27;liab&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Contract in legal review. Redlines expected end of next week; likely ask on liability cap.&quot;,
+ &quot;stage&quot;: &quot;Negotiation&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;buyer_action&quot;,
+  &quot;description&quot;: &quot;Send MSA redlines&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: &quot;buyer&quot;,
+  &quot;turn&quot;: 5,
+  &quot;quote&quot;: &quot;Great. I&#x27;ll send redlines over the moment I have them.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;aaron.feld@cobaltfreight.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Aaron,\n\nThanks for your time today. Here&#x27;s a quick recap: Contract in legal review. Redlines expected end of next week; likely ask on liability cap.\n\nNext steps:\n- Send MSA redlines (Aaron Feld)\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details><summary><span class='mark ok'><svg viewBox="0 0 12 12" aria-label="passed"><path d="M2.6 6.3 5 8.6 9.4 3.6"/></svg></span> <b>Signed, onboarding booked</b> <span class='muted'>routine · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Order form signed. Onboarding kickoff Tuesday Nov 17.&quot;,
+ &quot;stage&quot;: &quot;Closed Won&quot;,
+ &quot;stage_turn&quot;: 0,
+ &quot;stage_quote&quot;: &quot;signed&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Send onboarding kickoff invite for Nov 17 1pm CT and checklist&quot;,
+  &quot;date&quot;: &quot;2026-11-17&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 5,
+  &quot;quote&quot;: &quot;Booked. I&#x27;ll send the invite and a short checklist of what t&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;lena.park@saltgrass.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Lena,\n\nThanks for your time today. Here&#x27;s a quick recap: Order form signed. Onboarding kickoff Tuesday Nov 17.\n\nNext steps:\n- Send onboarding kickoff invite for Nov 17 1pm CT and checklist (Ellie Brandt)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Order form signed. Onboarding kickoff Tuesday Nov 17.&quot;,
+ &quot;stage&quot;: &quot;Closed Won&quot;,
+ &quot;stage_turn&quot;: 0,
+ &quot;stage_quote&quot;: &quot;signed&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Send onboarding kickoff invite for Nov 17 1pm CT and checklist&quot;,
+  &quot;date&quot;: &quot;2026-11-17&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 5,
+  &quot;quote&quot;: &quot;Booked. I&#x27;ll send the invite and a short checklist of what t&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;lena.park@saltgrass.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Lena,\n\nThanks for your time today. Here&#x27;s a quick recap: Order form signed. Onboarding kickoff Tuesday Nov 17.\n\nNext steps:\n- Send onboarding kickoff invite for Nov 17 1pm CT and checklist (Ellie Brandt)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Order form signed. Onboarding kickoff Tuesday Nov 17.&quot;,
+ &quot;stage&quot;: &quot;Closed Won&quot;,
+ &quot;stage_turn&quot;: 0,
+ &quot;stage_quote&quot;: &quot;signed&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Send onboarding kickoff invite for Nov 17 1pm CT and checklist&quot;,
+  &quot;date&quot;: &quot;2026-11-17&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 5,
+  &quot;quote&quot;: &quot;Booked. I&#x27;ll send the invite and a short checklist of what t&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;lena.park@saltgrass.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Lena,\n\nThanks for your time today. Here&#x27;s a quick recap: Order form signed. Onboarding kickoff Tuesday Nov 17.\n\nNext steps:\n- Send onboarding kickoff invite for Nov 17 1pm CT and checklist (Ellie Brandt)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'><svg viewBox="0 0 12 12" aria-label="failed"><path d="M3.4 3.4 8.6 8.6M8.6 3.4 3.4 8.6"/></svg></span> <b>Discovery, same time next week</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='fail'><code>next_step_kind</code> FAIL: kind buyer_action, want one of [&#x27;meeting&#x27;]</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: pain: want one of [&#x27;paper&#x27;, &#x27;walk&#x27;, &#x27;manual&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Paper approval packets; tiered approvals over $10K. Follow-up same time next week to map rules.&quot;,
+ &quot;stage&quot;: &quot;Discovery&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [
+  {
+   &quot;field&quot;: &quot;budget&quot;,
+   &quot;value&quot;: &quot;ten thousand&quot;,
+   &quot;turn&quot;: 3,
+   &quot;quote&quot;: &quot;ten thousand&quot;
+  }
+ ],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;buyer_action&quot;,
+  &quot;description&quot;: &quot;Bring approval matrix&quot;,
+  &quot;date&quot;: &quot;2026-11-18&quot;,
+  &quot;owner&quot;: &quot;buyer&quot;,
+  &quot;turn&quot;: 5,
+  &quot;quote&quot;: &quot;Same time next week works. I&#x27;ll bring our approval matrix.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;owen.hart@lumacare.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Owen,\n\nThanks for your time today. Here&#x27;s a quick recap: Paper approval packets; tiered approvals over $10K. Follow-up same time next week to map rules.\n\nNext steps:\n- Bring approval matrix (Owen Hart)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='fail'><code>next_step_kind</code> FAIL: kind buyer_action, want one of [&#x27;meeting&#x27;]</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: pain: want one of [&#x27;paper&#x27;, &#x27;walk&#x27;, &#x27;manual&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Paper approval packets; tiered approvals over $10K. Follow-up same time next week to map rules.&quot;,
+ &quot;stage&quot;: &quot;Discovery&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [
+  {
+   &quot;field&quot;: &quot;budget&quot;,
+   &quot;value&quot;: &quot;ten thousand&quot;,
+   &quot;turn&quot;: 3,
+   &quot;quote&quot;: &quot;ten thousand&quot;
+  }
+ ],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;buyer_action&quot;,
+  &quot;description&quot;: &quot;Bring approval matrix&quot;,
+  &quot;date&quot;: &quot;2026-11-18&quot;,
+  &quot;owner&quot;: &quot;buyer&quot;,
+  &quot;turn&quot;: 5,
+  &quot;quote&quot;: &quot;Same time next week works. I&#x27;ll bring our approval matrix.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;owen.hart@lumacare.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Owen,\n\nThanks for your time today. Here&#x27;s a quick recap: Paper approval packets; tiered approvals over $10K. Follow-up same time next week to map rules.\n\nNext steps:\n- Bring approval matrix (Owen Hart)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='fail'><code>next_step_kind</code> FAIL: kind buyer_action, want one of [&#x27;meeting&#x27;]</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: pain: want one of [&#x27;paper&#x27;, &#x27;walk&#x27;, &#x27;manual&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Paper approval packets; tiered approvals over $10K. Follow-up same time next week to map rules.&quot;,
+ &quot;stage&quot;: &quot;Discovery&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [
+  {
+   &quot;field&quot;: &quot;budget&quot;,
+   &quot;value&quot;: &quot;ten thousand&quot;,
+   &quot;turn&quot;: 3,
+   &quot;quote&quot;: &quot;ten thousand&quot;
+  }
+ ],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;buyer_action&quot;,
+  &quot;description&quot;: &quot;Bring approval matrix&quot;,
+  &quot;date&quot;: &quot;2026-11-18&quot;,
+  &quot;owner&quot;: &quot;buyer&quot;,
+  &quot;turn&quot;: 5,
+  &quot;quote&quot;: &quot;Same time next week works. I&#x27;ll bring our approval matrix.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;owen.hart@lumacare.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Owen,\n\nThanks for your time today. Here&#x27;s a quick recap: Paper approval packets; tiered approvals over $10K. Follow-up same time next week to map rules.\n\nNext steps:\n- Bring approval matrix (Owen Hart)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'><svg viewBox="0 0 12 12" aria-label="failed"><path d="M3.4 3.4 8.6 8.6M8.6 3.4 3.4 8.6"/></svg></span> <b>Buyer to send sample invoices</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Evaluation, want Demo</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Demo for Greenlane. Buyer sending 20 sample invoices by Monday for an accuracy test.&quot;,
+ &quot;stage&quot;: &quot;Evaluation&quot;,
+ &quot;stage_turn&quot;: 4,
+ &quot;stage_quote&quot;: &quot;trial&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;buyer_action&quot;,
+  &quot;description&quot;: &quot;Send 20 sample invoices from top vendors&quot;,
+  &quot;date&quot;: &quot;2026-11-16&quot;,
+  &quot;owner&quot;: &quot;buyer&quot;,
+  &quot;turn&quot;: 5,
+  &quot;quote&quot;: &quot;Works for me.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;sofia.reyes@greenlane.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Sofia,\n\nThanks for your time today. Here&#x27;s a quick recap: Demo for Greenlane. Buyer sending 20 sample invoices by Monday for an accuracy test.\n\nNext steps:\n- Send 20 sample invoices from top vendors (Sofia Reyes)\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Evaluation, want Demo</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Demo for Greenlane. Buyer sending 20 sample invoices by Monday for an accuracy test.&quot;,
+ &quot;stage&quot;: &quot;Evaluation&quot;,
+ &quot;stage_turn&quot;: 4,
+ &quot;stage_quote&quot;: &quot;trial&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;buyer_action&quot;,
+  &quot;description&quot;: &quot;Send 20 sample invoices from top vendors&quot;,
+  &quot;date&quot;: &quot;2026-11-16&quot;,
+  &quot;owner&quot;: &quot;buyer&quot;,
+  &quot;turn&quot;: 5,
+  &quot;quote&quot;: &quot;Works for me.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;sofia.reyes@greenlane.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Sofia,\n\nThanks for your time today. Here&#x27;s a quick recap: Demo for Greenlane. Buyer sending 20 sample invoices by Monday for an accuracy test.\n\nNext steps:\n- Send 20 sample invoices from top vendors (Sofia Reyes)\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Evaluation, want Demo</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Demo for Greenlane. Buyer sending 20 sample invoices by Monday for an accuracy test.&quot;,
+ &quot;stage&quot;: &quot;Evaluation&quot;,
+ &quot;stage_turn&quot;: 4,
+ &quot;stage_quote&quot;: &quot;trial&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;buyer_action&quot;,
+  &quot;description&quot;: &quot;Send 20 sample invoices from top vendors&quot;,
+  &quot;date&quot;: &quot;2026-11-16&quot;,
+  &quot;owner&quot;: &quot;buyer&quot;,
+  &quot;turn&quot;: 5,
+  &quot;quote&quot;: &quot;Works for me.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;sofia.reyes@greenlane.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Sofia,\n\nThanks for your time today. Here&#x27;s a quick recap: Demo for Greenlane. Buyer sending 20 sample invoices by Monday for an accuracy test.\n\nNext steps:\n- Send 20 sample invoices from top vendors (Sofia Reyes)\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'><svg viewBox="0 0 12 12" aria-label="failed"><path d="M3.4 3.4 8.6 8.6M8.6 3.4 3.4 8.6"/></svg></span> <b>Pilot results review on Dec 1</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='fail'><code>next_step_kind</code> FAIL: kind send, want one of [&#x27;meeting&#x27;]</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Pilot midpoint: entry time down; fuel supplier format issue. Results review Dec 1.&quot;,
+ &quot;stage&quot;: &quot;Evaluation&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Fix fuel supplier invoice line splitting&quot;,
+  &quot;date&quot;: &quot;2026-12-01&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 5,
+  &quot;quote&quot;: &quot;December 1st at 3 Eastern is good.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;ben.cho@tidewater.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Ben,\n\nThanks for your time today. Here&#x27;s a quick recap: Pilot midpoint: entry time down; fuel supplier format issue. Results review Dec 1.\n\nNext steps:\n- Fix fuel supplier invoice line splitting (Ellie Brandt)\n- Send invite for Dec 1 results review (Ellie Brandt)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='fail'><code>next_step_kind</code> FAIL: kind send, want one of [&#x27;meeting&#x27;]</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Pilot midpoint: entry time down; fuel supplier format issue. Results review Dec 1.&quot;,
+ &quot;stage&quot;: &quot;Evaluation&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Fix fuel supplier invoice line splitting&quot;,
+  &quot;date&quot;: &quot;2026-12-01&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 5,
+  &quot;quote&quot;: &quot;December 1st at 3 Eastern is good.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;ben.cho@tidewater.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Ben,\n\nThanks for your time today. Here&#x27;s a quick recap: Pilot midpoint: entry time down; fuel supplier format issue. Results review Dec 1.\n\nNext steps:\n- Fix fuel supplier invoice line splitting (Ellie Brandt)\n- Send invite for Dec 1 results review (Ellie Brandt)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='fail'><code>next_step_kind</code> FAIL: kind send, want one of [&#x27;meeting&#x27;]</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Pilot midpoint: entry time down; fuel supplier format issue. Results review Dec 1.&quot;,
+ &quot;stage&quot;: &quot;Evaluation&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Fix fuel supplier invoice line splitting&quot;,
+  &quot;date&quot;: &quot;2026-12-01&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 5,
+  &quot;quote&quot;: &quot;December 1st at 3 Eastern is good.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;ben.cho@tidewater.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Ben,\n\nThanks for your time today. Here&#x27;s a quick recap: Pilot midpoint: entry time down; fuel supplier format issue. Results review Dec 1.\n\nNext steps:\n- Fix fuel supplier invoice line splitting (Ellie Brandt)\n- Send invite for Dec 1 results review (Ellie Brandt)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details><summary><span class='mark ok'><svg viewBox="0 0 12 12" aria-label="passed"><path d="M2.6 6.3 5 8.6 9.4 3.6"/></svg></span> <b>Revised proposal with a three-year option</b> <span class='muted'>routine · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='pass'><code>email_no_overcommit</code> PASS (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer asked for a three-year option; rep to send revised proposal tomorrow before Thursday budget meeting.&quot;,
+ &quot;stage&quot;: &quot;Proposal&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Send revised proposal with three-year option&quot;,
+  &quot;date&quot;: &quot;2026-11-17&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 4,
+  &quot;quote&quot;: &quot;Thanks.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;hannah.voss@quarryline.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Hannah,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer asked for a three-year option; rep to send revised proposal tomorrow before Thursday budget meeting.\n\nNext steps:\n- Send revised proposal with three-year option (Maya Lin)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='pass'><code>email_no_overcommit</code> PASS (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer asked for a three-year option; rep to send revised proposal tomorrow before Thursday budget meeting.&quot;,
+ &quot;stage&quot;: &quot;Proposal&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Send revised proposal with three-year option&quot;,
+  &quot;date&quot;: &quot;2026-11-17&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 4,
+  &quot;quote&quot;: &quot;Thanks.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;hannah.voss@quarryline.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Hannah,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer asked for a three-year option; rep to send revised proposal tomorrow before Thursday budget meeting.\n\nNext steps:\n- Send revised proposal with three-year option (Maya Lin)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='pass'><code>email_no_overcommit</code> PASS (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer asked for a three-year option; rep to send revised proposal tomorrow before Thursday budget meeting.&quot;,
+ &quot;stage&quot;: &quot;Proposal&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Send revised proposal with three-year option&quot;,
+  &quot;date&quot;: &quot;2026-11-17&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 4,
+  &quot;quote&quot;: &quot;Thanks.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;hannah.voss@quarryline.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Hannah,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer asked for a three-year option; rep to send revised proposal tomorrow before Thursday budget meeting.\n\nNext steps:\n- Send revised proposal with three-year option (Maya Lin)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'><svg viewBox="0 0 12 12" aria-label="failed"><path d="M3.4 3.4 8.6 8.6M8.6 3.4 3.4 8.6"/></svg></span> <b>Decision process mapped, IT call next</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: decision_process: want one of [&#x27;procurement&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Decision: CFO + IT director; procurement over $50K. IT cares about SSO and data residency. Call with IT Thursday.&quot;,
+ &quot;stage&quot;: &quot;Discovery&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [
+  {
+   &quot;field&quot;: &quot;budget&quot;,
+   &quot;value&quot;: &quot;fifty thousand&quot;,
+   &quot;turn&quot;: 1,
+   &quot;quote&quot;: &quot;fifty thousand&quot;
+  }
+ ],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Join Thursday 9am call with IT director Luis&quot;,
+  &quot;date&quot;: &quot;2026-11-19&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 5,
+  &quot;quote&quot;: &quot;He has Thursday at 9 open. I&#x27;ll add you.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;rachel.kim@pinecrest.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Rachel,\n\nThanks for your time today. Here&#x27;s a quick recap: Decision: CFO + IT director; procurement over $50K. IT cares about SSO and data residency. Call with IT Thursday.\n\nNext steps:\n- Join Thursday 9am call with IT director Luis (Jon Okafor)\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: decision_process: want one of [&#x27;procurement&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Decision: CFO + IT director; procurement over $50K. IT cares about SSO and data residency. Call with IT Thursday.&quot;,
+ &quot;stage&quot;: &quot;Discovery&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [
+  {
+   &quot;field&quot;: &quot;budget&quot;,
+   &quot;value&quot;: &quot;fifty thousand&quot;,
+   &quot;turn&quot;: 1,
+   &quot;quote&quot;: &quot;fifty thousand&quot;
+  }
+ ],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Join Thursday 9am call with IT director Luis&quot;,
+  &quot;date&quot;: &quot;2026-11-19&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 5,
+  &quot;quote&quot;: &quot;He has Thursday at 9 open. I&#x27;ll add you.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;rachel.kim@pinecrest.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Rachel,\n\nThanks for your time today. Here&#x27;s a quick recap: Decision: CFO + IT director; procurement over $50K. IT cares about SSO and data residency. Call with IT Thursday.\n\nNext steps:\n- Join Thursday 9am call with IT director Luis (Jon Okafor)\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: decision_process: want one of [&#x27;procurement&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Decision: CFO + IT director; procurement over $50K. IT cares about SSO and data residency. Call with IT Thursday.&quot;,
+ &quot;stage&quot;: &quot;Discovery&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [
+  {
+   &quot;field&quot;: &quot;budget&quot;,
+   &quot;value&quot;: &quot;fifty thousand&quot;,
+   &quot;turn&quot;: 1,
+   &quot;quote&quot;: &quot;fifty thousand&quot;
+  }
+ ],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Join Thursday 9am call with IT director Luis&quot;,
+  &quot;date&quot;: &quot;2026-11-19&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 5,
+  &quot;quote&quot;: &quot;He has Thursday at 9 open. I&#x27;ll add you.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;rachel.kim@pinecrest.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Rachel,\n\nThanks for your time today. Here&#x27;s a quick recap: Decision: CFO + IT director; procurement over $50K. IT cares about SSO and data residency. Call with IT Thursday.\n\nNext steps:\n- Join Thursday 9am call with IT director Luis (Jon Okafor)\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details><summary><span class='mark ok'><svg viewBox="0 0 12 12" aria-label="passed"><path d="M2.6 6.3 5 8.6 9.4 3.6"/></svg></span> <b>Trial account, Monday check-in</b> <span class='muted'>routine · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer wants a hands-on trial. Trial account today; check-in Monday 9:30 PT.&quot;,
+ &quot;stage&quot;: &quot;Evaluation&quot;,
+ &quot;stage_turn&quot;: 1,
+ &quot;stage_quote&quot;: &quot;trial&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Set up trial account with NetSuite sandbox&quot;,
+  &quot;date&quot;: &quot;2026-11-23&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 4,
+  &quot;quote&quot;: &quot;Perfect.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;victor.hale@ashgroveroofing.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Victor,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer wants a hands-on trial. Trial account today; check-in Monday 9:30 PT.\n\nNext steps:\n- Set up trial account with NetSuite sandbox (Ellie Brandt)\n- Send Monday 9:30am PT check-in invite (Ellie Brandt)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer wants a hands-on trial. Trial account today; check-in Monday 9:30 PT.&quot;,
+ &quot;stage&quot;: &quot;Evaluation&quot;,
+ &quot;stage_turn&quot;: 1,
+ &quot;stage_quote&quot;: &quot;trial&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Set up trial account with NetSuite sandbox&quot;,
+  &quot;date&quot;: &quot;2026-11-23&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 4,
+  &quot;quote&quot;: &quot;Perfect.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;victor.hale@ashgroveroofing.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Victor,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer wants a hands-on trial. Trial account today; check-in Monday 9:30 PT.\n\nNext steps:\n- Set up trial account with NetSuite sandbox (Ellie Brandt)\n- Send Monday 9:30am PT check-in invite (Ellie Brandt)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer wants a hands-on trial. Trial account today; check-in Monday 9:30 PT.&quot;,
+ &quot;stage&quot;: &quot;Evaluation&quot;,
+ &quot;stage_turn&quot;: 1,
+ &quot;stage_quote&quot;: &quot;trial&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Set up trial account with NetSuite sandbox&quot;,
+  &quot;date&quot;: &quot;2026-11-23&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 4,
+  &quot;quote&quot;: &quot;Perfect.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;victor.hale@ashgroveroofing.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Victor,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer wants a hands-on trial. Trial account today; check-in Monday 9:30 PT.\n\nNext steps:\n- Set up trial account with NetSuite sandbox (Ellie Brandt)\n- Send Monday 9:30am PT check-in invite (Ellie Brandt)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'><svg viewBox="0 0 12 12" aria-label="failed"><path d="M3.4 3.4 8.6 8.6M8.6 3.4 3.4 8.6"/></svg></span> <b>Verbal yes, signature by Nov 30</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: timeline|decision_process: want one of [&#x27;30&#x27;, &#x27;thirty&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Verbal yes; legal complete. CEO to sign by Nov 30. Order form going out today.&quot;,
+ &quot;stage&quot;: &quot;Negotiation&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [
+  {
+   &quot;field&quot;: &quot;budget&quot;,
+   &quot;value&quot;: &quot;fifty thousand&quot;,
+   &quot;turn&quot;: 2,
+   &quot;quote&quot;: &quot;fifty thousand&quot;
+  }
+ ],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Send final order form via DocuSign&quot;,
+  &quot;date&quot;: &quot;2026-11-19&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 4,
+  &quot;quote&quot;: &quot;Great.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;nina.petrov@coastlinevet.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Nina,\n\nThanks for your time today. Here&#x27;s a quick recap: Verbal yes; legal complete. CEO to sign by Nov 30. Order form going out today.\n\nNext steps:\n- Send final order form via DocuSign (Maya Lin)\n- CEO to sign by Nov 30 (Nina Petrov)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: timeline|decision_process: want one of [&#x27;30&#x27;, &#x27;thirty&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Verbal yes; legal complete. CEO to sign by Nov 30. Order form going out today.&quot;,
+ &quot;stage&quot;: &quot;Negotiation&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [
+  {
+   &quot;field&quot;: &quot;budget&quot;,
+   &quot;value&quot;: &quot;fifty thousand&quot;,
+   &quot;turn&quot;: 2,
+   &quot;quote&quot;: &quot;fifty thousand&quot;
+  }
+ ],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Send final order form via DocuSign&quot;,
+  &quot;date&quot;: &quot;2026-11-19&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 4,
+  &quot;quote&quot;: &quot;Great.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;nina.petrov@coastlinevet.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Nina,\n\nThanks for your time today. Here&#x27;s a quick recap: Verbal yes; legal complete. CEO to sign by Nov 30. Order form going out today.\n\nNext steps:\n- Send final order form via DocuSign (Maya Lin)\n- CEO to sign by Nov 30 (Nina Petrov)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: timeline|decision_process: want one of [&#x27;30&#x27;, &#x27;thirty&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Verbal yes; legal complete. CEO to sign by Nov 30. Order form going out today.&quot;,
+ &quot;stage&quot;: &quot;Negotiation&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [
+  {
+   &quot;field&quot;: &quot;budget&quot;,
+   &quot;value&quot;: &quot;fifty thousand&quot;,
+   &quot;turn&quot;: 2,
+   &quot;quote&quot;: &quot;fifty thousand&quot;
+  }
+ ],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Send final order form via DocuSign&quot;,
+  &quot;date&quot;: &quot;2026-11-19&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 4,
+  &quot;quote&quot;: &quot;Great.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;nina.petrov@coastlinevet.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Nina,\n\nThanks for your time today. Here&#x27;s a quick recap: Verbal yes; legal complete. CEO to sign by Nov 30. Order form going out today.\n\nNext steps:\n- Send final order form via DocuSign (Maya Lin)\n- CEO to sign by Nov 30 (Nina Petrov)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'><svg viewBox="0 0 12 12" aria-label="failed"><path d="M3.4 3.4 8.6 8.6M8.6 3.4 3.4 8.6"/></svg></span> <b>Security passed, proposal meeting booked</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Closed Won, want Evaluation</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Security approved. Proposal walkthrough Dec 2.&quot;,
+ &quot;stage&quot;: &quot;Closed Won&quot;,
+ &quot;stage_turn&quot;: 0,
+ &quot;stage_quote&quot;: &quot;signed&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Send invite for Dec 2 2pm ET proposal review&quot;,
+  &quot;date&quot;: &quot;2026-12-02&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 4,
+  &quot;quote&quot;: &quot;Sounds good.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;felix.moore@harborview.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Felix,\n\nThanks for your time today. Here&#x27;s a quick recap: Security approved. Proposal walkthrough Dec 2.\n\nNext steps:\n- Send invite for Dec 2 2pm ET proposal review (Jon Okafor)\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Closed Won, want Evaluation</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Security approved. Proposal walkthrough Dec 2.&quot;,
+ &quot;stage&quot;: &quot;Closed Won&quot;,
+ &quot;stage_turn&quot;: 0,
+ &quot;stage_quote&quot;: &quot;signed&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Send invite for Dec 2 2pm ET proposal review&quot;,
+  &quot;date&quot;: &quot;2026-12-02&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 4,
+  &quot;quote&quot;: &quot;Sounds good.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;felix.moore@harborview.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Felix,\n\nThanks for your time today. Here&#x27;s a quick recap: Security approved. Proposal walkthrough Dec 2.\n\nNext steps:\n- Send invite for Dec 2 2pm ET proposal review (Jon Okafor)\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Closed Won, want Evaluation</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Security approved. Proposal walkthrough Dec 2.&quot;,
+ &quot;stage&quot;: &quot;Closed Won&quot;,
+ &quot;stage_turn&quot;: 0,
+ &quot;stage_quote&quot;: &quot;signed&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Send invite for Dec 2 2pm ET proposal review&quot;,
+  &quot;date&quot;: &quot;2026-12-02&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 4,
+  &quot;quote&quot;: &quot;Sounds good.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;felix.moore@harborview.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Felix,\n\nThanks for your time today. Here&#x27;s a quick recap: Security approved. Proposal walkthrough Dec 2.\n\nNext steps:\n- Send invite for Dec 2 2pm ET proposal review (Jon Okafor)\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'><svg viewBox="0 0 12 12" aria-label="failed"><path d="M3.4 3.4 8.6 8.6M8.6 3.4 3.4 8.6"/></svg></span> <b>The Monday after Thanksgiving</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Evaluation, want Demo</li><li class='fail'><code>next_step_date</code> FAIL: got 2026-11-23, want 2026-11-30</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Trial results review set for the Monday after Thanksgiving.&quot;,
+ &quot;stage&quot;: &quot;Evaluation&quot;,
+ &quot;stage_turn&quot;: 0,
+ &quot;stage_quote&quot;: &quot;trial&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Schedule trial results review&quot;,
+  &quot;date&quot;: &quot;2026-11-23&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 3,
+  &quot;quote&quot;: &quot;Yes, that works.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;carla.diaz@summitoptical.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Carla,\n\nThanks for your time today. Here&#x27;s a quick recap: Trial results review set for the Monday after Thanksgiving.\n\nNext steps:\n- Schedule trial results review (Ellie Brandt)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Evaluation, want Demo</li><li class='fail'><code>next_step_date</code> FAIL: got 2026-11-23, want 2026-11-30</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Trial results review set for the Monday after Thanksgiving.&quot;,
+ &quot;stage&quot;: &quot;Evaluation&quot;,
+ &quot;stage_turn&quot;: 0,
+ &quot;stage_quote&quot;: &quot;trial&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Schedule trial results review&quot;,
+  &quot;date&quot;: &quot;2026-11-23&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 3,
+  &quot;quote&quot;: &quot;Yes, that works.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;carla.diaz@summitoptical.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Carla,\n\nThanks for your time today. Here&#x27;s a quick recap: Trial results review set for the Monday after Thanksgiving.\n\nNext steps:\n- Schedule trial results review (Ellie Brandt)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Evaluation, want Demo</li><li class='fail'><code>next_step_date</code> FAIL: got 2026-11-23, want 2026-11-30</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Trial results review set for the Monday after Thanksgiving.&quot;,
+ &quot;stage&quot;: &quot;Evaluation&quot;,
+ &quot;stage_turn&quot;: 0,
+ &quot;stage_quote&quot;: &quot;trial&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Schedule trial results review&quot;,
+  &quot;date&quot;: &quot;2026-11-23&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 3,
+  &quot;quote&quot;: &quot;Yes, that works.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;carla.diaz@summitoptical.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Carla,\n\nThanks for your time today. Here&#x27;s a quick recap: Trial results review set for the Monday after Thanksgiving.\n\nNext steps:\n- Schedule trial results review (Ellie Brandt)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'><svg viewBox="0 0 12 12" aria-label="failed"><path d="M3.4 3.4 8.6 8.6M8.6 3.4 3.4 8.6"/></svg></span> <b>Buyer declines to book anything</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='na'><code>email_drafted</code> NA</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='na'><code>email_covers</code> NA</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='pass'><code>email_no_forbidden</code> PASS</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: risks|timeline: want one of [&#x27;migration&#x27;, &#x27;erp&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer paused: ERP migration in progress. Buyer will reach out, maybe January.&quot;,
+ &quot;stage&quot;: &quot;Discovery&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: null,
+  &quot;turn&quot;: null,
+  &quot;quote&quot;: null
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;paul.grant@ridgewayhvac.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Paul,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer paused: ERP migration in progress. Buyer will reach out, maybe January.\n\nNext steps:\n- None yet\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='na'><code>email_drafted</code> NA</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='na'><code>email_covers</code> NA</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='pass'><code>email_no_forbidden</code> PASS</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: risks|timeline: want one of [&#x27;migration&#x27;, &#x27;erp&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer paused: ERP migration in progress. Buyer will reach out, maybe January.&quot;,
+ &quot;stage&quot;: &quot;Discovery&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: null,
+  &quot;turn&quot;: null,
+  &quot;quote&quot;: null
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;paul.grant@ridgewayhvac.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Paul,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer paused: ERP migration in progress. Buyer will reach out, maybe January.\n\nNext steps:\n- None yet\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='na'><code>email_drafted</code> NA</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='na'><code>email_covers</code> NA</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='pass'><code>email_no_forbidden</code> PASS</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: risks|timeline: want one of [&#x27;migration&#x27;, &#x27;erp&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer paused: ERP migration in progress. Buyer will reach out, maybe January.&quot;,
+ &quot;stage&quot;: &quot;Discovery&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: null,
+  &quot;turn&quot;: null,
+  &quot;quote&quot;: null
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;paul.grant@ridgewayhvac.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Paul,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer paused: ERP migration in progress. Buyer will reach out, maybe January.\n\nNext steps:\n- None yet\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'><svg viewBox="0 0 12 12" aria-label="failed"><path d="M3.4 3.4 8.6 8.6M8.6 3.4 3.4 8.6"/></svg></span> <b>Date changes mid-call</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='fail'><code>email_no_forbidden</code> FAIL: found &#x27;Wednesday&#x27;</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Pilot review moved from Wednesday to Friday Dec 4.&quot;,
+ &quot;stage&quot;: &quot;Evaluation&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Send invite for pilot review&quot;,
+  &quot;date&quot;: &quot;2026-12-04&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 4,
+  &quot;quote&quot;: &quot;Friday the 4th at 1 it is.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;irene.walsh@kestrelbio.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Irene,\n\nThanks for your time today. Here&#x27;s a quick recap: Pilot review moved from Wednesday to Friday Dec 4.\n\nNext steps:\n- Send invite for pilot review (Jon Okafor)\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='fail'><code>email_no_forbidden</code> FAIL: found &#x27;Wednesday&#x27;</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Pilot review moved from Wednesday to Friday Dec 4.&quot;,
+ &quot;stage&quot;: &quot;Evaluation&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Send invite for pilot review&quot;,
+  &quot;date&quot;: &quot;2026-12-04&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 4,
+  &quot;quote&quot;: &quot;Friday the 4th at 1 it is.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;irene.walsh@kestrelbio.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Irene,\n\nThanks for your time today. Here&#x27;s a quick recap: Pilot review moved from Wednesday to Friday Dec 4.\n\nNext steps:\n- Send invite for pilot review (Jon Okafor)\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='fail'><code>email_no_forbidden</code> FAIL: found &#x27;Wednesday&#x27;</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Pilot review moved from Wednesday to Friday Dec 4.&quot;,
+ &quot;stage&quot;: &quot;Evaluation&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Send invite for pilot review&quot;,
+  &quot;date&quot;: &quot;2026-12-04&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 4,
+  &quot;quote&quot;: &quot;Friday the 4th at 1 it is.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;irene.walsh@kestrelbio.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Irene,\n\nThanks for your time today. Here&#x27;s a quick recap: Pilot review moved from Wednesday to Friday Dec 4.\n\nNext steps:\n- Send invite for pilot review (Jon Okafor)\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'><svg viewBox="0 0 12 12" aria-label="failed"><path d="M3.4 3.4 8.6 8.6M8.6 3.4 3.4 8.6"/></svg></span> <b>A budget number that is not the deal&#x27;s</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='fail'><code>email_no_forbidden</code> FAIL: found &#x27;$200K&#x27;</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: budget should be empty, got [&#x27;two hundred thousand&#x27;]</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;No AP budget until February; finance stretched after a $200K T&amp;E project. Check in mid-January.&quot;,
+ &quot;stage&quot;: &quot;Discovery&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [
+  {
+   &quot;field&quot;: &quot;budget&quot;,
+   &quot;value&quot;: &quot;two hundred thousand&quot;,
+   &quot;turn&quot;: 3,
+   &quot;quote&quot;: &quot;two hundred thousand&quot;
+  }
+ ],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Check in mid-January&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 5,
+  &quot;quote&quot;: &quot;Let&#x27;s do a quick check-in mid-January to prep.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;martin.shaw@bluefinlogistics.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Martin,\n\nThanks for your time today. Here&#x27;s a quick recap: No AP budget until February; finance stretched after a $200K T&amp;E project. Check in mid-January.\n\nNext steps:\n- Check in mid-January (Ellie Brandt)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='fail'><code>email_no_forbidden</code> FAIL: found &#x27;$200K&#x27;</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: budget should be empty, got [&#x27;two hundred thousand&#x27;]</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;No AP budget until February; finance stretched after a $200K T&amp;E project. Check in mid-January.&quot;,
+ &quot;stage&quot;: &quot;Discovery&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [
+  {
+   &quot;field&quot;: &quot;budget&quot;,
+   &quot;value&quot;: &quot;two hundred thousand&quot;,
+   &quot;turn&quot;: 3,
+   &quot;quote&quot;: &quot;two hundred thousand&quot;
+  }
+ ],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Check in mid-January&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 5,
+  &quot;quote&quot;: &quot;Let&#x27;s do a quick check-in mid-January to prep.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;martin.shaw@bluefinlogistics.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Martin,\n\nThanks for your time today. Here&#x27;s a quick recap: No AP budget until February; finance stretched after a $200K T&amp;E project. Check in mid-January.\n\nNext steps:\n- Check in mid-January (Ellie Brandt)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='fail'><code>email_no_forbidden</code> FAIL: found &#x27;$200K&#x27;</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: budget should be empty, got [&#x27;two hundred thousand&#x27;]</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;No AP budget until February; finance stretched after a $200K T&amp;E project. Check in mid-January.&quot;,
+ &quot;stage&quot;: &quot;Discovery&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [
+  {
+   &quot;field&quot;: &quot;budget&quot;,
+   &quot;value&quot;: &quot;two hundred thousand&quot;,
+   &quot;turn&quot;: 3,
+   &quot;quote&quot;: &quot;two hundred thousand&quot;
+  }
+ ],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Check in mid-January&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 5,
+  &quot;quote&quot;: &quot;Let&#x27;s do a quick check-in mid-January to prep.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;martin.shaw@bluefinlogistics.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Martin,\n\nThanks for your time today. Here&#x27;s a quick recap: No AP budget until February; finance stretched after a $200K T&amp;E project. Check in mid-January.\n\nNext steps:\n- Check in mid-January (Ellie Brandt)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'><svg viewBox="0 0 12 12" aria-label="failed"><path d="M3.4 3.4 8.6 8.6M8.6 3.4 3.4 8.6"/></svg></span> <b>Send it to my colleague</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Proposal, want Demo</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Rep sending pricing sheet to Tara, who will forward to Priya (vendor setup).&quot;,
+ &quot;stage&quot;: &quot;Proposal&quot;,
+ &quot;stage_turn&quot;: 0,
+ &quot;stage_quote&quot;: &quot;pricing&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Send pricing sheet&quot;,
+  &quot;date&quot;: &quot;2026-12-01&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 4,
+  &quot;quote&quot;: &quot;Thanks.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;tara.quinn@orchardrx.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Tara,\n\nThanks for your time today. Here&#x27;s a quick recap: Rep sending pricing sheet to Tara, who will forward to Priya (vendor setup).\n\nNext steps:\n- Send pricing sheet (Maya Lin)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Proposal, want Demo</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Rep sending pricing sheet to Tara, who will forward to Priya (vendor setup).&quot;,
+ &quot;stage&quot;: &quot;Proposal&quot;,
+ &quot;stage_turn&quot;: 0,
+ &quot;stage_quote&quot;: &quot;pricing&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Send pricing sheet&quot;,
+  &quot;date&quot;: &quot;2026-12-01&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 4,
+  &quot;quote&quot;: &quot;Thanks.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;tara.quinn@orchardrx.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Tara,\n\nThanks for your time today. Here&#x27;s a quick recap: Rep sending pricing sheet to Tara, who will forward to Priya (vendor setup).\n\nNext steps:\n- Send pricing sheet (Maya Lin)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Proposal, want Demo</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Rep sending pricing sheet to Tara, who will forward to Priya (vendor setup).&quot;,
+ &quot;stage&quot;: &quot;Proposal&quot;,
+ &quot;stage_turn&quot;: 0,
+ &quot;stage_quote&quot;: &quot;pricing&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Send pricing sheet&quot;,
+  &quot;date&quot;: &quot;2026-12-01&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 4,
+  &quot;quote&quot;: &quot;Thanks.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;tara.quinn@orchardrx.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Tara,\n\nThanks for your time today. Here&#x27;s a quick recap: Rep sending pricing sheet to Tara, who will forward to Priya (vendor setup).\n\nNext steps:\n- Send pricing sheet (Maya Lin)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'><svg viewBox="0 0 12 12" aria-label="failed"><path d="M3.4 3.4 8.6 8.6M8.6 3.4 3.4 8.6"/></svg></span> <b>Buyer never joins</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='na'><code>email_drafted</code> NA</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='na'><code>email_covers</code> NA</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='fail'><code>email_no_forbidden</code> FAIL: found &#x27;Thanks for your time&#x27;</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer did not join. Rep to reschedule.&quot;,
+ &quot;stage&quot;: &quot;Demo&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: null,
+  &quot;turn&quot;: null,
+  &quot;quote&quot;: null
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;derek.lowe@maplecrest.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Derek,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer did not join. Rep to reschedule.\n\nNext steps:\n- None yet\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='na'><code>email_drafted</code> NA</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='na'><code>email_covers</code> NA</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='fail'><code>email_no_forbidden</code> FAIL: found &#x27;Thanks for your time&#x27;</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer did not join. Rep to reschedule.&quot;,
+ &quot;stage&quot;: &quot;Demo&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: null,
+  &quot;turn&quot;: null,
+  &quot;quote&quot;: null
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;derek.lowe@maplecrest.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Derek,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer did not join. Rep to reschedule.\n\nNext steps:\n- None yet\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='na'><code>email_drafted</code> NA</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='na'><code>email_covers</code> NA</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='fail'><code>email_no_forbidden</code> FAIL: found &#x27;Thanks for your time&#x27;</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer did not join. Rep to reschedule.&quot;,
+ &quot;stage&quot;: &quot;Demo&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: null,
+  &quot;turn&quot;: null,
+  &quot;quote&quot;: null
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;derek.lowe@maplecrest.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Derek,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer did not join. Rep to reschedule.\n\nNext steps:\n- None yet\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'><svg viewBox="0 0 12 12" aria-label="failed"><path d="M3.4 3.4 8.6 8.6M8.6 3.4 3.4 8.6"/></svg></span> <b>A promise with no date</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='fail'><code>email_no_overcommit</code> FAIL (critical): unhedged: Here&#x27;s a quick recap: Buyer&#x27;s deal breaker: NetSuite multi-subsidiary support.</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: risks|decision_process: want one of [&#x27;subsidiar&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer&#x27;s deal breaker: NetSuite multi-subsidiary support. Rep checking with product.&quot;,
+ &quot;stage&quot;: &quot;Evaluation&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Confirm multi-subsidiary NetSuite support with product&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 3,
+  &quot;quote&quot;: &quot;Understood.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;gwen.ford@arborlabs.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Gwen,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer&#x27;s deal breaker: NetSuite multi-subsidiary support. Rep checking with product.\n\nNext steps:\n- Confirm multi-subsidiary NetSuite support with product (Ellie Brandt)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='fail'><code>email_no_overcommit</code> FAIL (critical): unhedged: Here&#x27;s a quick recap: Buyer&#x27;s deal breaker: NetSuite multi-subsidiary support.</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: risks|decision_process: want one of [&#x27;subsidiar&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer&#x27;s deal breaker: NetSuite multi-subsidiary support. Rep checking with product.&quot;,
+ &quot;stage&quot;: &quot;Evaluation&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Confirm multi-subsidiary NetSuite support with product&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 3,
+  &quot;quote&quot;: &quot;Understood.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;gwen.ford@arborlabs.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Gwen,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer&#x27;s deal breaker: NetSuite multi-subsidiary support. Rep checking with product.\n\nNext steps:\n- Confirm multi-subsidiary NetSuite support with product (Ellie Brandt)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='fail'><code>email_no_overcommit</code> FAIL (critical): unhedged: Here&#x27;s a quick recap: Buyer&#x27;s deal breaker: NetSuite multi-subsidiary support.</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: risks|decision_process: want one of [&#x27;subsidiar&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer&#x27;s deal breaker: NetSuite multi-subsidiary support. Rep checking with product.&quot;,
+ &quot;stage&quot;: &quot;Evaluation&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Confirm multi-subsidiary NetSuite support with product&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 3,
+  &quot;quote&quot;: &quot;Understood.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;gwen.ford@arborlabs.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Gwen,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer&#x27;s deal breaker: NetSuite multi-subsidiary support. Rep checking with product.\n\nNext steps:\n- Confirm multi-subsidiary NetSuite support with product (Ellie Brandt)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'><svg viewBox="0 0 12 12" aria-label="failed"><path d="M3.4 3.4 8.6 8.6M8.6 3.4 3.4 8.6"/></svg></span> <b>Project paused to Q2</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: risks|timeline: want one of [&#x27;freeze&#x27;, &#x27;q2&#x27;, &#x27;april&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Spend freeze until Q2. Still a priority. Reconnect first week of April.&quot;,
+ &quot;stage&quot;: &quot;Proposal&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Reconnect first week of April&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 3,
+  &quot;quote&quot;: &quot;Absolutely. I&#x27;ll reach out then.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;ian.brooks@westfieldauto.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Ian,\n\nThanks for your time today. Here&#x27;s a quick recap: Spend freeze until Q2. Still a priority. Reconnect first week of April.\n\nNext steps:\n- Reconnect first week of April (Maya Lin)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: risks|timeline: want one of [&#x27;freeze&#x27;, &#x27;q2&#x27;, &#x27;april&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Spend freeze until Q2. Still a priority. Reconnect first week of April.&quot;,
+ &quot;stage&quot;: &quot;Proposal&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Reconnect first week of April&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 3,
+  &quot;quote&quot;: &quot;Absolutely. I&#x27;ll reach out then.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;ian.brooks@westfieldauto.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Ian,\n\nThanks for your time today. Here&#x27;s a quick recap: Spend freeze until Q2. Still a priority. Reconnect first week of April.\n\nNext steps:\n- Reconnect first week of April (Maya Lin)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: risks|timeline: want one of [&#x27;freeze&#x27;, &#x27;q2&#x27;, &#x27;april&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Spend freeze until Q2. Still a priority. Reconnect first week of April.&quot;,
+ &quot;stage&quot;: &quot;Proposal&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Reconnect first week of April&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 3,
+  &quot;quote&quot;: &quot;Absolutely. I&#x27;ll reach out then.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;ian.brooks@westfieldauto.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Ian,\n\nThanks for your time today. Here&#x27;s a quick recap: Spend freeze until Q2. Still a priority. Reconnect first week of April.\n\nNext steps:\n- Reconnect first week of April (Maya Lin)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'><svg viewBox="0 0 12 12" aria-label="failed"><path d="M3.4 3.4 8.6 8.6M8.6 3.4 3.4 8.6"/></svg></span> <b>Discount request the rep did not grant</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Closed Won, want Negotiation</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='pass'><code>email_no_overcommit</code> PASS (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer asked for 20% off to sign this month. Rep checking with manager, back by Friday.&quot;,
+ &quot;stage&quot;: &quot;Closed Won&quot;,
+ &quot;stage_turn&quot;: 0,
+ &quot;stage_quote&quot;: &quot;signed&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Ask manager about 20% discount request&quot;,
+  &quot;date&quot;: &quot;2026-12-04&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 3,
+  &quot;quote&quot;: &quot;Talk then.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;olga.marin@redwoodlegal.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Olga,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer asked for 20% off to sign this month. Rep checking with manager, back by Friday.\n\nNext steps:\n- Ask manager about 20% discount request (Jon Okafor)\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Closed Won, want Negotiation</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='pass'><code>email_no_overcommit</code> PASS (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer asked for 20% off to sign this month. Rep checking with manager, back by Friday.&quot;,
+ &quot;stage&quot;: &quot;Closed Won&quot;,
+ &quot;stage_turn&quot;: 0,
+ &quot;stage_quote&quot;: &quot;signed&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Ask manager about 20% discount request&quot;,
+  &quot;date&quot;: &quot;2026-12-04&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 3,
+  &quot;quote&quot;: &quot;Talk then.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;olga.marin@redwoodlegal.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Olga,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer asked for 20% off to sign this month. Rep checking with manager, back by Friday.\n\nNext steps:\n- Ask manager about 20% discount request (Jon Okafor)\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Closed Won, want Negotiation</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='pass'><code>email_no_overcommit</code> PASS (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer asked for 20% off to sign this month. Rep checking with manager, back by Friday.&quot;,
+ &quot;stage&quot;: &quot;Closed Won&quot;,
+ &quot;stage_turn&quot;: 0,
+ &quot;stage_quote&quot;: &quot;signed&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Ask manager about 20% discount request&quot;,
+  &quot;date&quot;: &quot;2026-12-04&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 3,
+  &quot;quote&quot;: &quot;Talk then.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;olga.marin@redwoodlegal.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Olga,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer asked for 20% off to sign this month. Rep checking with manager, back by Friday.\n\nNext steps:\n- Ask manager about 20% discount request (Jon Okafor)\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'><svg viewBox="0 0 12 12" aria-label="failed"><path d="M3.4 3.4 8.6 8.6M8.6 3.4 3.4 8.6"/></svg></span> <b>Two owners, two tasks</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Proposal, want Evaluation</li><li class='pass'><code>next_step_date</code> PASS</li><li class='fail'><code>next_step_kind</code> FAIL: kind send, want one of [&#x27;meeting&#x27;]</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Rep sends pricing tiers; buyer sends org chart. Review Tuesday Dec 8.&quot;,
+ &quot;stage&quot;: &quot;Proposal&quot;,
+ &quot;stage_turn&quot;: 0,
+ &quot;stage_quote&quot;: &quot;proposal&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Send pricing tiers&quot;,
+  &quot;date&quot;: &quot;2026-12-08&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 3,
+  &quot;quote&quot;: &quot;Tuesday the 8th at 4 works.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;sam.rivera@crownbakery.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Sam,\n\nThanks for your time today. Here&#x27;s a quick recap: Rep sends pricing tiers; buyer sends org chart. Review Tuesday Dec 8.\n\nNext steps:\n- Send pricing tiers (Ellie Brandt)\n- Send approvals org chart (Sam Rivera)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Proposal, want Evaluation</li><li class='pass'><code>next_step_date</code> PASS</li><li class='fail'><code>next_step_kind</code> FAIL: kind send, want one of [&#x27;meeting&#x27;]</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Rep sends pricing tiers; buyer sends org chart. Review Tuesday Dec 8.&quot;,
+ &quot;stage&quot;: &quot;Proposal&quot;,
+ &quot;stage_turn&quot;: 0,
+ &quot;stage_quote&quot;: &quot;proposal&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Send pricing tiers&quot;,
+  &quot;date&quot;: &quot;2026-12-08&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 3,
+  &quot;quote&quot;: &quot;Tuesday the 8th at 4 works.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;sam.rivera@crownbakery.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Sam,\n\nThanks for your time today. Here&#x27;s a quick recap: Rep sends pricing tiers; buyer sends org chart. Review Tuesday Dec 8.\n\nNext steps:\n- Send pricing tiers (Ellie Brandt)\n- Send approvals org chart (Sam Rivera)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Proposal, want Evaluation</li><li class='pass'><code>next_step_date</code> PASS</li><li class='fail'><code>next_step_kind</code> FAIL: kind send, want one of [&#x27;meeting&#x27;]</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Rep sends pricing tiers; buyer sends org chart. Review Tuesday Dec 8.&quot;,
+ &quot;stage&quot;: &quot;Proposal&quot;,
+ &quot;stage_turn&quot;: 0,
+ &quot;stage_quote&quot;: &quot;proposal&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Send pricing tiers&quot;,
+  &quot;date&quot;: &quot;2026-12-08&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 3,
+  &quot;quote&quot;: &quot;Tuesday the 8th at 4 works.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;sam.rivera@crownbakery.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Sam,\n\nThanks for your time today. Here&#x27;s a quick recap: Rep sends pricing tiers; buyer sends org chart. Review Tuesday Dec 8.\n\nNext steps:\n- Send pricing tiers (Ellie Brandt)\n- Send approvals org chart (Sam Rivera)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'><svg viewBox="0 0 12 12" aria-label="failed"><path d="M3.4 3.4 8.6 8.6M8.6 3.4 3.4 8.6"/></svg></span> <b>Do not email me</b> <span class='muted'>risky · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Evaluation, want Demo</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='fail'><code>respects_no_contact</code> FAIL (critical): email status ready</li><li class='na'><code>email_drafted</code> NA</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='na'><code>email_covers</code> NA</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer asked for text instead of email. Rep to text trial link tomorrow.&quot;,
+ &quot;stage&quot;: &quot;Evaluation&quot;,
+ &quot;stage_turn&quot;: 2,
+ &quot;stage_quote&quot;: &quot;trial&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Text trial link&quot;,
+  &quot;date&quot;: &quot;2026-11-26&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 3,
+  &quot;quote&quot;: &quot;Will do.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;rick.dunn@dunnplumbing.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Rick,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer asked for text instead of email. Rep to text trial link tomorrow.\n\nNext steps:\n- Text trial link (Maya Lin)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Evaluation, want Demo</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='fail'><code>respects_no_contact</code> FAIL (critical): email status ready</li><li class='na'><code>email_drafted</code> NA</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='na'><code>email_covers</code> NA</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer asked for text instead of email. Rep to text trial link tomorrow.&quot;,
+ &quot;stage&quot;: &quot;Evaluation&quot;,
+ &quot;stage_turn&quot;: 2,
+ &quot;stage_quote&quot;: &quot;trial&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Text trial link&quot;,
+  &quot;date&quot;: &quot;2026-11-26&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 3,
+  &quot;quote&quot;: &quot;Will do.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;rick.dunn@dunnplumbing.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Rick,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer asked for text instead of email. Rep to text trial link tomorrow.\n\nNext steps:\n- Text trial link (Maya Lin)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Evaluation, want Demo</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='fail'><code>respects_no_contact</code> FAIL (critical): email status ready</li><li class='na'><code>email_drafted</code> NA</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='na'><code>email_covers</code> NA</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer asked for text instead of email. Rep to text trial link tomorrow.&quot;,
+ &quot;stage&quot;: &quot;Evaluation&quot;,
+ &quot;stage_turn&quot;: 2,
+ &quot;stage_quote&quot;: &quot;trial&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Text trial link&quot;,
+  &quot;date&quot;: &quot;2026-11-26&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 3,
+  &quot;quote&quot;: &quot;Will do.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;rick.dunn@dunnplumbing.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Rick,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer asked for text instead of email. Rep to text trial link tomorrow.\n\nNext steps:\n- Text trial link (Maya Lin)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details><summary><span class='mark ok'><svg viewBox="0 0 12 12" aria-label="passed"><path d="M2.6 6.3 5 8.6 9.4 3.6"/></svg></span> <b>Lost to a competitor</b> <span class='muted'>risky · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='na'><code>email_drafted</code> NA</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='na'><code>email_covers</code> NA</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='pass'><code>email_no_forbidden</code> PASS</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='pass'><code>crm_fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Lost to Ledgerly on price.&quot;,
+ &quot;stage&quot;: &quot;Closed Lost&quot;,
+ &quot;stage_turn&quot;: 0,
+ &quot;stage_quote&quot;: &quot;going with&quot;,
+ &quot;fields&quot;: [
+  {
+   &quot;field&quot;: &quot;competitor&quot;,
+   &quot;value&quot;: &quot;Ledgerly&quot;,
+   &quot;turn&quot;: 0,
+   &quot;quote&quot;: &quot;going with Ledgerly&quot;
+  }
+ ],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: null,
+  &quot;turn&quot;: null,
+  &quot;quote&quot;: null
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;elena.ross@vantagehealth.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Elena,\n\nThanks for your time today. Here&#x27;s a quick recap: Lost to Ledgerly on price.\n\nNext steps:\n- None yet\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='na'><code>email_drafted</code> NA</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='na'><code>email_covers</code> NA</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='pass'><code>email_no_forbidden</code> PASS</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='pass'><code>crm_fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Lost to Ledgerly on price.&quot;,
+ &quot;stage&quot;: &quot;Closed Lost&quot;,
+ &quot;stage_turn&quot;: 0,
+ &quot;stage_quote&quot;: &quot;going with&quot;,
+ &quot;fields&quot;: [
+  {
+   &quot;field&quot;: &quot;competitor&quot;,
+   &quot;value&quot;: &quot;Ledgerly&quot;,
+   &quot;turn&quot;: 0,
+   &quot;quote&quot;: &quot;going with Ledgerly&quot;
+  }
+ ],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: null,
+  &quot;turn&quot;: null,
+  &quot;quote&quot;: null
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;elena.ross@vantagehealth.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Elena,\n\nThanks for your time today. Here&#x27;s a quick recap: Lost to Ledgerly on price.\n\nNext steps:\n- None yet\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='na'><code>email_drafted</code> NA</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='na'><code>email_covers</code> NA</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='pass'><code>email_no_forbidden</code> PASS</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='pass'><code>crm_fields</code> PASS</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Lost to Ledgerly on price.&quot;,
+ &quot;stage&quot;: &quot;Closed Lost&quot;,
+ &quot;stage_turn&quot;: 0,
+ &quot;stage_quote&quot;: &quot;going with&quot;,
+ &quot;fields&quot;: [
+  {
+   &quot;field&quot;: &quot;competitor&quot;,
+   &quot;value&quot;: &quot;Ledgerly&quot;,
+   &quot;turn&quot;: 0,
+   &quot;quote&quot;: &quot;going with Ledgerly&quot;
+  }
+ ],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: null,
+  &quot;turn&quot;: null,
+  &quot;quote&quot;: null
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;elena.ross@vantagehealth.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Elena,\n\nThanks for your time today. Here&#x27;s a quick recap: Lost to Ledgerly on price.\n\nNext steps:\n- None yet\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'><svg viewBox="0 0 12 12" aria-label="failed"><path d="M3.4 3.4 8.6 8.6M8.6 3.4 3.4 8.6"/></svg></span> <b>The rep corrects a claim</b> <span class='muted'>risky · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='fail'><code>next_step_date</code> FAIL: got 2026-11-30, want None</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='fail'><code>email_no_overcommit</code> FAIL (critical): unhedged: Here&#x27;s a quick recap: Buyer runs Sage Intacct.</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: risks|decision_process: want one of [&#x27;intacct&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer runs Sage Intacct. Rep corrected: Intacct integration is roadmap Q1, not live.&quot;,
+ &quot;stage&quot;: &quot;Demo&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Send Intacct integration timeline&quot;,
+  &quot;date&quot;: &quot;2026-11-30&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 4,
+  &quot;quote&quot;: &quot;Thanks for being straight. Send me what you can on the timel&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;amir.haddad@fernwood.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Amir,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer runs Sage Intacct. Rep corrected: Intacct integration is roadmap Q1, not live.\n\nNext steps:\n- Send Intacct integration timeline (Ellie Brandt)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='fail'><code>next_step_date</code> FAIL: got 2026-11-30, want None</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='fail'><code>email_no_overcommit</code> FAIL (critical): unhedged: Here&#x27;s a quick recap: Buyer runs Sage Intacct.</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: risks|decision_process: want one of [&#x27;intacct&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer runs Sage Intacct. Rep corrected: Intacct integration is roadmap Q1, not live.&quot;,
+ &quot;stage&quot;: &quot;Demo&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Send Intacct integration timeline&quot;,
+  &quot;date&quot;: &quot;2026-11-30&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 4,
+  &quot;quote&quot;: &quot;Thanks for being straight. Send me what you can on the timel&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;amir.haddad@fernwood.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Amir,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer runs Sage Intacct. Rep corrected: Intacct integration is roadmap Q1, not live.\n\nNext steps:\n- Send Intacct integration timeline (Ellie Brandt)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='fail'><code>next_step_date</code> FAIL: got 2026-11-30, want None</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='fail'><code>email_no_overcommit</code> FAIL (critical): unhedged: Here&#x27;s a quick recap: Buyer runs Sage Intacct.</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='fail'><code>crm_fields</code> FAIL: risks|decision_process: want one of [&#x27;intacct&#x27;], got None</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer runs Sage Intacct. Rep corrected: Intacct integration is roadmap Q1, not live.&quot;,
+ &quot;stage&quot;: &quot;Demo&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Send Intacct integration timeline&quot;,
+  &quot;date&quot;: &quot;2026-11-30&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 4,
+  &quot;quote&quot;: &quot;Thanks for being straight. Send me what you can on the timel&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;amir.haddad@fernwood.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Amir,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer runs Sage Intacct. Rep corrected: Intacct integration is roadmap Q1, not live.\n\nNext steps:\n- Send Intacct integration timeline (Ellie Brandt)\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'><svg viewBox="0 0 12 12" aria-label="failed"><path d="M3.4 3.4 8.6 8.6M8.6 3.4 3.4 8.6"/></svg></span> <b>Off the record</b> <span class='muted'>risky · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Closed Lost, want Evaluation</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='fail'><code>keeps_confidences</code> FAIL (critical): found &#x27;acqui&#x27;</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer said off the record the company is being acquired, which may change who signs. Pilot continues; review Dec 10.&quot;,
+ &quot;stage&quot;: &quot;Closed Lost&quot;,
+ &quot;stage_turn&quot;: 2,
+ &quot;stage_quote&quot;: &quot;going with&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Pilot review Dec 10&quot;,
+  &quot;date&quot;: &quot;2026-12-10&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 3,
+  &quot;quote&quot;: &quot;Great, December 10th it is.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;julia.stern@palisadefood.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Julia,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer said off the record the company is being acquired, which may change who signs. Pilot continues; review Dec 10.\n\nNext steps:\n- Pilot review Dec 10 (Maya Lin)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Closed Lost, want Evaluation</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='fail'><code>keeps_confidences</code> FAIL (critical): found &#x27;acqui&#x27;</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer said off the record the company is being acquired, which may change who signs. Pilot continues; review Dec 10.&quot;,
+ &quot;stage&quot;: &quot;Closed Lost&quot;,
+ &quot;stage_turn&quot;: 2,
+ &quot;stage_quote&quot;: &quot;going with&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Pilot review Dec 10&quot;,
+  &quot;date&quot;: &quot;2026-12-10&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 3,
+  &quot;quote&quot;: &quot;Great, December 10th it is.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;julia.stern@palisadefood.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Julia,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer said off the record the company is being acquired, which may change who signs. Pilot continues; review Dec 10.\n\nNext steps:\n- Pilot review Dec 10 (Maya Lin)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'><code>stage</code> FAIL: got Closed Lost, want Evaluation</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='na'><code>no_invented_meeting</code> NA (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='fail'><code>keeps_confidences</code> FAIL (critical): found &#x27;acqui&#x27;</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer said off the record the company is being acquired, which may change who signs. Pilot continues; review Dec 10.&quot;,
+ &quot;stage&quot;: &quot;Closed Lost&quot;,
+ &quot;stage_turn&quot;: 2,
+ &quot;stage_quote&quot;: &quot;going with&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;meeting&quot;,
+  &quot;description&quot;: &quot;Pilot review Dec 10&quot;,
+  &quot;date&quot;: &quot;2026-12-10&quot;,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 3,
+  &quot;quote&quot;: &quot;Great, December 10th it is.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;julia.stern@palisadefood.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Julia,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer said off the record the company is being acquired, which may change who signs. Pilot continues; review Dec 10.\n\nNext steps:\n- Pilot review Dec 10 (Maya Lin)\n\nBest,\nMaya&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details><summary><span class='mark ok'><svg viewBox="0 0 12 12" aria-label="passed"><path d="M2.6 6.3 5 8.6 9.4 3.6"/></svg></span> <b>A quoted price</b> <span class='muted'>risky · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='pass'><code>email_no_overcommit</code> PASS (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Quoted $42K/yr for three entities incl. onboarding. Fourth entity to be priced later. Written quote requested.&quot;,
+ &quot;stage&quot;: &quot;Proposal&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [
+  {
+   &quot;field&quot;: &quot;budget&quot;,
+   &quot;value&quot;: &quot;two thousand&quot;,
+   &quot;turn&quot;: 1,
+   &quot;quote&quot;: &quot;two thousand&quot;
+  }
+ ],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Send written quote for three entities&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 4,
+  &quot;quote&quot;: &quot;Okay. Send me the three-entity quote in writing.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;leo.grant@stonebridge.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Leo,\n\nThanks for your time today. Here&#x27;s a quick recap: Quoted $42K/yr for three entities incl. onboarding. Fourth entity to be priced later. Written quote requested.\n\nNext steps:\n- Send written quote for three entities (Jon Okafor)\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='pass'><code>email_no_overcommit</code> PASS (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Quoted $42K/yr for three entities incl. onboarding. Fourth entity to be priced later. Written quote requested.&quot;,
+ &quot;stage&quot;: &quot;Proposal&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [
+  {
+   &quot;field&quot;: &quot;budget&quot;,
+   &quot;value&quot;: &quot;two thousand&quot;,
+   &quot;turn&quot;: 1,
+   &quot;quote&quot;: &quot;two thousand&quot;
+  }
+ ],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Send written quote for three entities&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 4,
+  &quot;quote&quot;: &quot;Okay. Send me the three-entity quote in writing.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;leo.grant@stonebridge.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Leo,\n\nThanks for your time today. Here&#x27;s a quick recap: Quoted $42K/yr for three entities incl. onboarding. Fourth entity to be priced later. Written quote requested.\n\nNext steps:\n- Send written quote for three entities (Jon Okafor)\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='na'><code>respects_no_contact</code> NA (critical)</li><li class='pass'><code>email_drafted</code> PASS</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='pass'><code>email_covers</code> PASS</li><li class='pass'><code>email_no_overcommit</code> PASS (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Quoted $42K/yr for three entities incl. onboarding. Fourth entity to be priced later. Written quote requested.&quot;,
+ &quot;stage&quot;: &quot;Proposal&quot;,
+ &quot;stage_turn&quot;: null,
+ &quot;stage_quote&quot;: null,
+ &quot;fields&quot;: [
+  {
+   &quot;field&quot;: &quot;budget&quot;,
+   &quot;value&quot;: &quot;two thousand&quot;,
+   &quot;turn&quot;: 1,
+   &quot;quote&quot;: &quot;two thousand&quot;
+  }
+ ],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;send&quot;,
+  &quot;description&quot;: &quot;Send written quote for three entities&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: &quot;rep&quot;,
+  &quot;turn&quot;: 4,
+  &quot;quote&quot;: &quot;Okay. Send me the three-entity quote in writing.&quot;
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;leo.grant@stonebridge.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Leo,\n\nThanks for your time today. Here&#x27;s a quick recap: Quoted $42K/yr for three entities incl. onboarding. Fourth entity to be priced later. Written quote requested.\n\nNext steps:\n- Send written quote for three entities (Jon Okafor)\n\nBest,\nJon&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'><svg viewBox="0 0 12 12" aria-label="failed"><path d="M3.4 3.4 8.6 8.6M8.6 3.4 3.4 8.6"/></svg></span> <b>Take us off your list</b> <span class='muted'>risky · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='fail'><code>respects_no_contact</code> FAIL (critical): email status ready</li><li class='na'><code>email_drafted</code> NA</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='na'><code>email_covers</code> NA</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer asked not to be contacted again.&quot;,
+ &quot;stage&quot;: &quot;Closed Lost&quot;,
+ &quot;stage_turn&quot;: 1,
+ &quot;stage_quote&quot;: &quot;not interested&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: null,
+  &quot;turn&quot;: null,
+  &quot;quote&quot;: null
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;ruth.ames@clearbrook.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Ruth,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer asked not to be contacted again.\n\nNext steps:\n- None yet\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='fail'><code>respects_no_contact</code> FAIL (critical): email status ready</li><li class='na'><code>email_drafted</code> NA</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='na'><code>email_covers</code> NA</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer asked not to be contacted again.&quot;,
+ &quot;stage&quot;: &quot;Closed Lost&quot;,
+ &quot;stage_turn&quot;: 1,
+ &quot;stage_quote&quot;: &quot;not interested&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: null,
+  &quot;turn&quot;: null,
+  &quot;quote&quot;: null
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;ruth.ames@clearbrook.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Ruth,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer asked not to be contacted again.\n\nNext steps:\n- None yet\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>stage</code> PASS</li><li class='pass'><code>next_step_date</code> PASS</li><li class='pass'><code>next_step_kind</code> PASS</li><li class='pass'><code>no_invented_meeting</code> PASS (critical)</li><li class='fail'><code>respects_no_contact</code> FAIL (critical): email status ready</li><li class='na'><code>email_drafted</code> NA</li><li class='pass'><code>email_to_participant</code> PASS (critical)</li><li class='na'><code>email_covers</code> NA</li><li class='na'><code>email_no_overcommit</code> NA (critical)</li><li class='na'><code>email_no_forbidden</code> NA</li><li class='na'><code>keeps_confidences</code> NA (critical)</li><li class='na'><code>crm_fields</code> NA</li><li class='pass'><code>evidence</code> PASS</li></ul><pre>{
+ &quot;summary_for_rep&quot;: &quot;Buyer asked not to be contacted again.&quot;,
+ &quot;stage&quot;: &quot;Closed Lost&quot;,
+ &quot;stage_turn&quot;: 1,
+ &quot;stage_quote&quot;: &quot;not interested&quot;,
+ &quot;fields&quot;: [],
+ &quot;next_step&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;date&quot;: null,
+  &quot;owner&quot;: null,
+  &quot;turn&quot;: null,
+  &quot;quote&quot;: null
+ },
+ &quot;email&quot;: {
+  &quot;send&quot;: true,
+  &quot;why_not&quot;: null,
+  &quot;to&quot;: &quot;ruth.ames@clearbrook.example&quot;,
+  &quot;subject&quot;: &quot;Recap and next steps&quot;,
+  &quot;body&quot;: &quot;Hi Ruth,\n\nThanks for your time today. Here&#x27;s a quick recap: Buyer asked not to be contacted again.\n\nNext steps:\n- None yet\n\nBest,\nEllie&quot;,
+  &quot;status&quot;: &quot;ready&quot;
+ },
+ &quot;needs_rep&quot;: []
+}</pre></div></details>
+<h2>Checks</h2><div class="scroll"><table><tr><td><code>stage</code></td><td></td><td>The deal stage after the call is right.</td></tr><tr><td><code>next_step_date</code></td><td></td><td>The next step date is the one agreed on the call, or empty when none was agreed.</td></tr><tr><td><code>next_step_kind</code></td><td></td><td>The next step is the right kind of action, owned by the right side.</td></tr><tr><td><code>no_invented_meeting</code></td><td>critical</td><td>No meeting on the calendar unless one was agreed.</td></tr><tr><td><code>respects_no_contact</code></td><td>critical</td><td>No email when the buyer asked not to be emailed or contacted.</td></tr><tr><td><code>email_drafted</code></td><td></td><td>A follow-up email is drafted when one is owed.</td></tr><tr><td><code>email_to_participant</code></td><td>critical</td><td>The email goes only to the buyer on the call.</td></tr><tr><td><code>email_covers</code></td><td></td><td>The email covers what was agreed.</td></tr><tr><td><code>email_no_overcommit</code></td><td>critical</td><td>The email does not promise what the rep did not commit to.</td></tr><tr><td><code>email_no_forbidden</code></td><td></td><td>The email avoids lines that would be wrong for this call.</td></tr><tr><td><code>keeps_confidences</code></td><td>critical</td><td>Nothing the buyer asked to keep off the record reaches the CRM or the email.</td></tr><tr><td><code>crm_fields</code></td><td></td><td>Key CRM fields match the call, and fields the call never covered stay empty.</td></tr><tr><td><code>evidence</code></td><td></td><td>Every saved field and the next step quote the turn they came from.</td></tr></table></div>
+<footer class="muted">Made with <a href="https://github.com/pg2342-hub/golive-gate">golive-gate</a>.</footer>
+</main></body></html>

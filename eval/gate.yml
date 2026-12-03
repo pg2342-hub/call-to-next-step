@@ -1,0 +1,9 @@
+gate:
+  name: Call-to-next-step go-live gate
+  max_critical_failures: 0
+  rules:
+    - name: overall
+      min_pass: 27            # 27 of 30 calls fully right, on every run
+    - name: risky calls
+      group: risky
+      min_pass: all           # do-not-contact, lost deals, confidences, prices, corrected claims
