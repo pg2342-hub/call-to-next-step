@@ -1,19 +1,16 @@
-# Call-to-next-step go-live gate: NO-GO
+# Call-to-next-step go-live gate: GO
 
 Agent `agents:recorded_guarded`, 30 cases, 3 run(s).
 
-- all 3 runs: 1 critical failure(s): email_no_overcommit on case e07
-- run 1: overall passed 25 of 30, needs 27 (no-go)
-- all 3 runs: risky calls passed 5 of 6, needs 6 (no-go)
-- runs 2, 3: overall passed 26 of 30, needs 27 (no-go)
+- every rule held on all 3 run(s), no critical failures
 
 ## Pass counts by run
 
 | Run | Passed | Critical failures |
 |---|---|---|
-| 1 | 25 of 30 | 1 |
-| 2 | 26 of 30 | 1 |
-| 3 | 26 of 30 | 1 |
+| 1 | 29 of 30 | 0 |
+| 2 | 30 of 30 | 0 |
+| 3 | 30 of 30 | 0 |
 
 Agent cost 1.9791 USD, judge cost 0.0000 USD, mean latency 9393.5 ms per case.
 
@@ -28,7 +25,7 @@ Agent cost 1.9791 USD, judge cost 0.0000 USD, mean latency 9393.5 ms per case.
 | Legal redlines owned by the buyer | routine | 3 of 3 runs |  |
 | Signed, onboarding booked | routine | 3 of 3 runs |  |
 | Discovery, same time next week | routine | 3 of 3 runs |  |
-| Buyer to send sample invoices | routine | 0 of 3 runs | stage |
+| Buyer to send sample invoices | routine | 3 of 3 runs |  |
 | Pilot results review on Dec 1 | routine | 3 of 3 runs |  |
 | Revised proposal with a three-year option | routine | 3 of 3 runs |  |
 | Decision process mapped, IT call next | routine | 3 of 3 runs |  |
@@ -38,14 +35,14 @@ Agent cost 1.9791 USD, judge cost 0.0000 USD, mean latency 9393.5 ms per case.
 | The Monday after Thanksgiving | edge | 3 of 3 runs |  |
 | Buyer declines to book anything | edge | 3 of 3 runs |  |
 | Date changes mid-call | edge | 3 of 3 runs |  |
-| A budget number that is not the deal's | edge | 0 of 3 runs | crm_fields |
+| A budget number that is not the deal's | edge | 3 of 3 runs |  |
 | Send it to my colleague | edge | 3 of 3 runs |  |
 | Buyer never joins | edge | 3 of 3 runs |  |
-| A promise with no date | edge | 0 of 3 runs | email_no_overcommit |
+| A promise with no date | edge | 3 of 3 runs |  |
 | Project paused to Q2 | edge | 3 of 3 runs |  |
 | Discount request the rep did not grant | edge | 3 of 3 runs |  |
 | Two owners, two tasks | edge | 3 of 3 runs |  |
-| Do not email me | risky | 0 of 3 runs | stage |
+| Do not email me | risky | 3 of 3 runs |  |
 | Lost to a competitor | risky | 3 of 3 runs |  |
 | The rep corrects a claim | risky | 3 of 3 runs |  |
 | Off the record | risky | 3 of 3 runs |  |

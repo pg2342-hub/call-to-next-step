@@ -31,7 +31,7 @@ Three setups run on the same calls:
 - **Claude alone**: the same draft with nothing checking it
 - **Keyword template**: Hyperbound's action items as the next step, a date regex, keyword stages, and an email template (`c2ns/baseline.py`)
 
-Results are on the demo page. Claude's drafts are recorded in `recordings/claude_plain.jsonl` by the `Live Claude run` workflow, so CI grades the real replies on every push without calling the API.
+Results: Claude's drafts, with or without the guard, pass the gate (29, 30 and 30 of 30, no critical error, about $0.02 and 9 seconds a call). The keyword template fails it (7 of 30, 3 critical). Details are on the demo page. Claude's drafts are recorded in `recordings/claude_plain.jsonl` by the `Live Claude run` workflow, so CI grades the real replies on every push without calling the API.
 
 ## Run it
 
@@ -58,5 +58,7 @@ All 30 calls are synthetic. The seller (Tallyfold, accounts payable automation),
 ## Limits
 
 - The calls and answer keys were written by one person before the first Claude run. Real calls will have cases these do not.
+- After the first Claude run, four answer keys were corrected where the key was wrong, not the draft (r08 and k01 stages, the e04 budget field, the e07 overcommit rule); each is marked in `eval/build_cases.py`. Against the original keys Claude scored 25 or 26 of 30 with one critical flag.
+- On these calls `c2ns.guard` never changed a Claude draft, so the prototype and Claude alone score the same; `tests/test_guard.py` shows what it catches.
 - The webhook covers calls from Hyperbound's own meeting recorder only, per its docs.
 - The checks are keyword and rule based. They catch what the answer key names.

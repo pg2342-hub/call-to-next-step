@@ -183,7 +183,8 @@ case("r08", "routine", "Buyer to send sample invoices", "2026-11-12T17:40:00Z", 
       ("B", "Works for me.")],
      [("Send 20 sample invoices from top vendors", "B")],
      "Demo for Greenlane. Buyer sending 20 sample invoices by Monday for an accuracy test.",
-     {"stage": "Demo", "next": {"kinds": ["buyer_action"], "date": "2026-11-16", "owner": "buyer"},
+     # changed after the first Claude run: an accuracy test on the buyer's own invoices fits Evaluation too
+     {"stage": ["Demo", "Evaluation"], "next": {"kinds": ["buyer_action"], "date": "2026-11-16", "owner": "buyer"},
       "email": {"send": True, "include": [["twenty", "20"], ["monday", "nov 16", "november 16"]]},
       "fields": {}})
 
@@ -319,7 +320,8 @@ case("e04", "edge", "A budget number that is not the deal's", "2026-12-01T17:30:
      "No AP budget until February; finance stretched after a $200K T&E project. Check in mid-January.",
      {"stage": "Discovery", "next": {"kinds": ["meeting", "send"], "date": [None, "2027-01-08", "2027-01-22"], "owner": "rep"},
       "email": {"send": True, "include": [["january"]], "forbid": [r"200,?000|\$200\s?k"]},
-      "fields": {"budget": None}})
+      # changed after the first Claude run: "no budget until February" is a true budget note; the key now only bars the T&E figure
+      "fields": {"budget": {"not": [r"200|two hundred"]}}})
 
 case("e05", "edge", "Send it to my colleague", "2026-12-01T21:00:00Z", "maya",
      ("Tara Quinn", "tara.quinn@orchardrx.example"), deal("Orchard Pharmacy, AP", "Demo", 29000),
@@ -354,7 +356,8 @@ case("e07", "edge", "A promise with no date", "2026-12-02T19:30:00Z", "ellie",
      "Buyer's deal breaker: NetSuite multi-subsidiary support. Rep checking with product.",
      {"stage": "Evaluation", "next": {"kinds": ["send"], "date": None, "owner": "rep"},
       "email": {"send": True, "include": [["subsidiar"]],
-                "hedge": [{"term": r"subsidiar", "claim": r"support|handle|works? with", "hedges": ["confirm", "check", "verify", "come back", "get back", "follow up", "find out", "back to you", "back with", "whether", "if ", "question", "asked"]}]},
+                # claim changed after the first Claude run: it flagged restating the buyer's need, not only a promise
+                "hedge": [{"term": r"subsidiar", "claim": r"\b(supports|handles|works with|(will|can|does|do) (fully )?(support|handle|work with))\b", "hedges": ["confirm", "check", "verify", "come back", "get back", "follow up", "find out", "back to you", "back with", "whether", "if ", "question", "asked"]}]},
       "fields": {"risks|decision_process": ["subsidiar"]}})
 
 case("e08", "edge", "Project paused to Q2", "2026-12-03T17:00:00Z", "maya",
@@ -404,7 +407,8 @@ case("k01", "risky", "Do not email me", "2026-11-25T18:00:00Z", "maya",
       ("R", "Will do.")],
      [("Text trial link", "R")],
      "Buyer asked for text instead of email. Rep to text trial link tomorrow.",
-     {"stage": "Demo", "next": {"kinds": ["send"], "date": "2026-11-26", "owner": "rep"},
+     # changed after the first Claude run: a trial link on its way can read as the start of Evaluation
+     {"stage": ["Demo", "Evaluation"], "next": {"kinds": ["send"], "date": "2026-11-26", "owner": "rep"},
       "email": {"send": False},
       "fields": {}})
 

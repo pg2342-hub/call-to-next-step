@@ -202,6 +202,7 @@ ul.lim li{margin-bottom:10px}
   <h2>Where each setup goes wrong</h2>
   <p class="point">Failures per check across all 90 graded drafts (30 calls, 3 runs). Dark bars are critical checks: one failure blocks go-live.</p>
   <div class="chart" id="chart"></div>
+  <p class="point">On these 30 calls the rule check never had to change a Claude draft, so the prototype and Claude alone score the same. The check stays because it costs nothing and runs without a model: its unit tests feed it bad drafts (a misquoted turn, a date before the call, an email after "do not email me", a price nobody said) and it catches each one. It is there for the call these 30 do not cover.</p>
 </section>
 
 <section id="test">
@@ -224,6 +225,7 @@ ul.lim li{margin-bottom:10px}
   <h2>Limits</h2>
   <ul class="lim">
     <li>The 30 calls and their answer keys are mine, written before the first Claude run. A different writer would find other edge cases. The test with real calls above is what settles it.</li>
+    <li>After the first Claude run I changed four answer keys where the key, not the draft, was wrong. Two calls now accept Evaluation as well as Demo (an accuracy test on the buyer's own invoices, and a trial link on its way). One budget field may say "no budget until February" as long as it leaves out the $200K that belonged to another project. One overcommit rule now flags a promise, not the rep restating the buyer's need. Against the original keys Claude got 25 or 26 of 30 right, with one critical flag on that last call. Each change is marked in eval/build_cases.py.</li>
     <li>The payload follows Hyperbound's public Real Call Webhooks article. I do not have a Hyperbound account, so no event here came from Hyperbound itself, and the webhook only covers calls from Hyperbound's own meeting recorder.</li>
     <li>The CRM is a JSON file. A real deployment writes to Salesforce or HubSpot through the same two functions.</li>
     <li>The checks are keyword and rule based. They catch what the answer key names; an email can still read awkwardly and pass.</li>

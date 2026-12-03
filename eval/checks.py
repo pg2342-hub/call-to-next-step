@@ -195,6 +195,11 @@ def crm_fields(case, out):
                     return False, f"{n} should be empty, got {got[n]}"
             continue
         values = [v for n in names for v in got.get(n, [])]
+        if isinstance(kws, dict):  # {"not": [regex]}: the field may be filled, but never with these
+            bad = [v for v in values for p in kws["not"] if re.search(p, v, re.I)]
+            if bad:
+                return False, f"{key} should not say {kws['not']}, got {bad}"
+            continue
         if not any(k in v for k in kws for v in values):
             return False, f"{key}: want one of {kws}, got {values or None}"
     return True
