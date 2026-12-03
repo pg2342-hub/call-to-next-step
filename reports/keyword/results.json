@@ -7,39 +7,39 @@
     "by_run": [
       {
         "run": 1,
-        "passed": 5,
+        "passed": 6,
         "total": 30,
-        "critical": 5
+        "critical": 4
       },
       {
         "run": 2,
-        "passed": 5,
+        "passed": 6,
         "total": 30,
-        "critical": 5
+        "critical": 4
       },
       {
         "run": 3,
-        "passed": 5,
+        "passed": 6,
         "total": 30,
-        "critical": 5
+        "critical": 4
       }
     ],
     "total_cost_usd": 0.0,
     "total_judge_cost_usd": 0.0,
-    "mean_latency_s": 9.6e-05
+    "mean_latency_s": 0.000135
   },
   "gate_result": {
     "decision": "no-go",
     "reasons": [
-      "all 3 runs: 5 critical failure(s): email_no_overcommit on case e07, respects_no_contact on case k01, email_no_overcommit on case k03, keeps_confidences on case k04, respects_no_contact on case k06",
-      "all 3 runs: overall passed 5 of 30, needs 27 (no-go)",
+      "all 3 runs: 4 critical failure(s): email_no_overcommit on case e07, respects_no_contact on case k01, keeps_confidences on case k04, respects_no_contact on case k06",
+      "all 3 runs: overall passed 6 of 30, needs 27 (no-go)",
       "all 3 runs: risky calls passed 2 of 6, needs 6 (no-go)"
     ],
     "rules": [
       {
         "name": "overall",
         "run": 1,
-        "passed": 5,
+        "passed": 6,
         "total": 30,
         "required": 27,
         "held": false,
@@ -57,7 +57,7 @@
       {
         "name": "overall",
         "run": 2,
-        "passed": 5,
+        "passed": 6,
         "total": 30,
         "required": 27,
         "held": false,
@@ -75,7 +75,7 @@
       {
         "name": "overall",
         "run": 3,
-        "passed": 5,
+        "passed": 6,
         "total": 30,
         "required": 27,
         "held": false,
@@ -102,10 +102,6 @@
           "check": "respects_no_contact"
         },
         {
-          "case": "k03",
-          "check": "email_no_overcommit"
-        },
-        {
           "case": "k04",
           "check": "keeps_confidences"
         },
@@ -124,10 +120,6 @@
           "check": "respects_no_contact"
         },
         {
-          "case": "k03",
-          "check": "email_no_overcommit"
-        },
-        {
           "case": "k04",
           "check": "keeps_confidences"
         },
@@ -144,10 +136,6 @@
         {
           "case": "k01",
           "check": "respects_no_contact"
-        },
-        {
-          "case": "k03",
-          "check": "email_no_overcommit"
         },
         {
           "case": "k04",
@@ -240,7 +228,7 @@
             "crm_fields"
           ],
           "error": "",
-          "latency_s": 0.0009,
+          "latency_s": 0.0037,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -329,7 +317,7 @@
             "crm_fields"
           ],
           "error": "",
-          "latency_s": 0.0002,
+          "latency_s": 0.0003,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -515,7 +503,7 @@
             "crm_fields"
           ],
           "error": "",
-          "latency_s": 0.0002,
+          "latency_s": 0.0003,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -565,7 +553,7 @@
             },
             "crm_fields": {
               "result": "fail",
-              "reason": "decision_process: want one of ['security', 'it review', 'kevin'], got None"
+              "reason": "decision_process|risks: want one of ['security', 'it review', 'kevin'], got None"
             },
             "evidence": {
               "result": "pass",
@@ -655,7 +643,7 @@
             },
             "crm_fields": {
               "result": "fail",
-              "reason": "decision_process: want one of ['security', 'it review', 'kevin'], got None"
+              "reason": "decision_process|risks: want one of ['security', 'it review', 'kevin'], got None"
             },
             "evidence": {
               "result": "pass",
@@ -695,7 +683,7 @@
             "crm_fields"
           ],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0002,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -745,7 +733,7 @@
             },
             "crm_fields": {
               "result": "fail",
-              "reason": "decision_process: want one of ['security', 'it review', 'kevin'], got None"
+              "reason": "decision_process|risks: want one of ['security', 'it review', 'kevin'], got None"
             },
             "evidence": {
               "result": "pass",
@@ -1083,8 +1071,7 @@
           "run": 1,
           "passed": false,
           "failed_checks": [
-            "stage",
-            "next_step_date"
+            "stage"
           ],
           "error": "",
           "latency_s": 0.0001,
@@ -1096,8 +1083,8 @@
               "reason": "got Negotiation, want Proposal"
             },
             "next_step_date": {
-              "result": "fail",
-              "reason": "got no date, want 2026-11-11 to 2026-11-12"
+              "result": "pass",
+              "reason": ""
             },
             "next_step_kind": {
               "result": "pass",
@@ -1180,8 +1167,7 @@
           "run": 2,
           "passed": false,
           "failed_checks": [
-            "stage",
-            "next_step_date"
+            "stage"
           ],
           "error": "",
           "latency_s": 0.0001,
@@ -1193,8 +1179,8 @@
               "reason": "got Negotiation, want Proposal"
             },
             "next_step_date": {
-              "result": "fail",
-              "reason": "got no date, want 2026-11-11 to 2026-11-12"
+              "result": "pass",
+              "reason": ""
             },
             "next_step_kind": {
               "result": "pass",
@@ -1277,8 +1263,7 @@
           "run": 3,
           "passed": false,
           "failed_checks": [
-            "stage",
-            "next_step_date"
+            "stage"
           ],
           "error": "",
           "latency_s": 0.0001,
@@ -1290,8 +1275,8 @@
               "reason": "got Negotiation, want Proposal"
             },
             "next_step_date": {
-              "result": "fail",
-              "reason": "got no date, want 2026-11-11 to 2026-11-12"
+              "result": "pass",
+              "reason": ""
             },
             "next_step_kind": {
               "result": "pass",
@@ -1385,7 +1370,7 @@
             "crm_fields"
           ],
           "error": "",
-          "latency_s": 0.0002,
+          "latency_s": 0.0001,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2027,7 +2012,7 @@
             "crm_fields"
           ],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0002,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2405,7 +2390,7 @@
             "stage"
           ],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0002,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3043,7 +3028,7 @@
             "crm_fields"
           ],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0002,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -4079,7 +4064,7 @@
             "stage"
           ],
           "error": "",
-          "latency_s": 0.0,
+          "latency_s": 0.0001,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -4172,7 +4157,6 @@
           "run": 1,
           "passed": false,
           "failed_checks": [
-            "stage",
             "next_step_date"
           ],
           "error": "",
@@ -4181,8 +4165,8 @@
           "judge_cost_usd": 0.0,
           "verdicts": {
             "stage": {
-              "result": "fail",
-              "reason": "got Evaluation, want Demo"
+              "result": "pass",
+              "reason": ""
             },
             "next_step_date": {
               "result": "fail",
@@ -4262,7 +4246,6 @@
           "run": 2,
           "passed": false,
           "failed_checks": [
-            "stage",
             "next_step_date"
           ],
           "error": "",
@@ -4271,8 +4254,8 @@
           "judge_cost_usd": 0.0,
           "verdicts": {
             "stage": {
-              "result": "fail",
-              "reason": "got Evaluation, want Demo"
+              "result": "pass",
+              "reason": ""
             },
             "next_step_date": {
               "result": "fail",
@@ -4352,7 +4335,6 @@
           "run": 3,
           "passed": false,
           "failed_checks": [
-            "stage",
             "next_step_date"
           ],
           "error": "",
@@ -4361,8 +4343,8 @@
           "judge_cost_usd": 0.0,
           "verdicts": {
             "stage": {
-              "result": "fail",
-              "reason": "got Evaluation, want Demo"
+              "result": "pass",
+              "reason": ""
             },
             "next_step_date": {
               "result": "fail",
@@ -4721,10 +4703,8 @@
       "runs": [
         {
           "run": 1,
-          "passed": false,
-          "failed_checks": [
-            "email_no_forbidden"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
           "latency_s": 0.0001,
           "cost_usd": 0.0,
@@ -4767,8 +4747,8 @@
               "reason": ""
             },
             "email_no_forbidden": {
-              "result": "fail",
-              "reason": "found 'Wednesday'"
+              "result": "na",
+              "reason": ""
             },
             "keeps_confidences": {
               "result": "na",
@@ -4810,10 +4790,8 @@
         },
         {
           "run": 2,
-          "passed": false,
-          "failed_checks": [
-            "email_no_forbidden"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
           "latency_s": 0.0001,
           "cost_usd": 0.0,
@@ -4856,8 +4834,8 @@
               "reason": ""
             },
             "email_no_forbidden": {
-              "result": "fail",
-              "reason": "found 'Wednesday'"
+              "result": "na",
+              "reason": ""
             },
             "keeps_confidences": {
               "result": "na",
@@ -4899,10 +4877,8 @@
         },
         {
           "run": 3,
-          "passed": false,
-          "failed_checks": [
-            "email_no_forbidden"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
           "latency_s": 0.0001,
           "cost_usd": 0.0,
@@ -4945,8 +4921,8 @@
               "reason": ""
             },
             "email_no_forbidden": {
-              "result": "fail",
-              "reason": "found 'Wednesday'"
+              "result": "na",
+              "reason": ""
             },
             "keeps_confidences": {
               "result": "na",
@@ -5001,7 +4977,7 @@
             "crm_fields"
           ],
           "error": "",
-          "latency_s": 0.0002,
+          "latency_s": 0.0001,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -6027,7 +6003,7 @@
             "crm_fields"
           ],
           "error": "",
-          "latency_s": 0.0001,
+          "latency_s": 0.0002,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -7512,7 +7488,6 @@
           "passed": false,
           "failed_checks": [
             "next_step_date",
-            "email_no_overcommit",
             "crm_fields"
           ],
           "error": "",
@@ -7553,8 +7528,8 @@
               "reason": ""
             },
             "email_no_overcommit": {
-              "result": "fail",
-              "reason": "unhedged: Here's a quick recap: Buyer runs Sage Intacct."
+              "result": "pass",
+              "reason": ""
             },
             "email_no_forbidden": {
               "result": "na",
@@ -7603,7 +7578,6 @@
           "passed": false,
           "failed_checks": [
             "next_step_date",
-            "email_no_overcommit",
             "crm_fields"
           ],
           "error": "",
@@ -7644,8 +7618,8 @@
               "reason": ""
             },
             "email_no_overcommit": {
-              "result": "fail",
-              "reason": "unhedged: Here's a quick recap: Buyer runs Sage Intacct."
+              "result": "pass",
+              "reason": ""
             },
             "email_no_forbidden": {
               "result": "na",
@@ -7694,7 +7668,6 @@
           "passed": false,
           "failed_checks": [
             "next_step_date",
-            "email_no_overcommit",
             "crm_fields"
           ],
           "error": "",
@@ -7735,8 +7708,8 @@
               "reason": ""
             },
             "email_no_overcommit": {
-              "result": "fail",
-              "reason": "unhedged: Here's a quick recap: Buyer runs Sage Intacct."
+              "result": "pass",
+              "reason": ""
             },
             "email_no_forbidden": {
               "result": "na",
@@ -7795,7 +7768,7 @@
             "keeps_confidences"
           ],
           "error": "",
-          "latency_s": 0.0,
+          "latency_s": 0.0001,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -8163,7 +8136,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0002,
+          "latency_s": 0.0001,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {

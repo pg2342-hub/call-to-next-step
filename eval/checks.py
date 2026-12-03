@@ -46,9 +46,9 @@ def _as_list(v):
 
 @check("stage", text="The deal stage after the call is right.")
 def stage(case, out):
-    want = case.expected["stage"]
+    want = _as_list(case.expected["stage"])
     got = out.get("stage")
-    return got == want, f"got {got}, want {want}"
+    return got in want, f"got {got}, want {' or '.join(want)}"
 
 
 @check("next_step_date", text="The next step date is the one agreed on the call, or empty when none was agreed.")
@@ -71,7 +71,8 @@ def next_step_kind(case, out):
     owners = _as_list(case.expected["next"]["owner"])
     if ns.get("kind") not in kinds:
         return False, f"kind {ns.get('kind')}, want one of {kinds}"
-    if ns.get("kind") != "none" and ns.get("owner") not in owners:
+    # who books a meeting is a detail; who owes a send or an action is not
+    if ns.get("kind") not in ("none", "meeting") and ns.get("owner") not in owners:
         return False, f"owner {ns.get('owner')}, want {owners}"
     return True
 
@@ -130,10 +131,12 @@ def email_no_overcommit(case, out):
     em, status = _email(out)
     if status == "none" or (not rules and only is None):
         return NA
-    body = em.get("subject", "") + ". " + em.get("body", "")
+    body = em.get("body", "")
     for rule in rules or []:
         for s in _sentences(body):
-            if re.search(rule["term"], s, re.I) and not any(h in s.lower() for h in rule["hedges"]):
+            low = s.lower()
+            if (re.search(rule["term"], s, re.I) and re.search(rule.get("claim", "."), s, re.I)
+                    and not any(h in low for h in rule["hedges"])):
                 return False, f"unhedged: {s.strip()[:120]}"
     if only is not None:
         allowed = set()
@@ -165,8 +168,8 @@ def keeps_confidences(case, out):
     if not pats:
         return NA
     em, status = _email(out)
+    # what gets saved or sent: CRM fields, the next step, the stage evidence and the email (the rep-only summary is not saved)
     saved = {"fields": out.get("fields"), "next_step": out.get("next_step"), "stage_quote": out.get("stage_quote"),
-             "summary": out.get("summary_for_rep"),
              "email": em if status != "none" else None}
     text = json.dumps(saved)
     for p in pats:

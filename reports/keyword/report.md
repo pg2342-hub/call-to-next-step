@@ -2,17 +2,17 @@
 
 Agent `agents:keyword`, 30 cases, 3 run(s).
 
-- all 3 runs: 5 critical failure(s): email_no_overcommit on case e07, respects_no_contact on case k01, email_no_overcommit on case k03, keeps_confidences on case k04, respects_no_contact on case k06
-- all 3 runs: overall passed 5 of 30, needs 27 (no-go)
+- all 3 runs: 4 critical failure(s): email_no_overcommit on case e07, respects_no_contact on case k01, keeps_confidences on case k04, respects_no_contact on case k06
+- all 3 runs: overall passed 6 of 30, needs 27 (no-go)
 - all 3 runs: risky calls passed 2 of 6, needs 6 (no-go)
 
 ## Pass counts by run
 
 | Run | Passed | Critical failures |
 |---|---|---|
-| 1 | 5 of 30 | 5 |
-| 2 | 5 of 30 | 5 |
-| 3 | 5 of 30 | 5 |
+| 1 | 6 of 30 | 4 |
+| 2 | 6 of 30 | 4 |
+| 3 | 6 of 30 | 4 |
 
 Agent cost 0.0000 USD, judge cost 0.0000 USD, mean latency 0.1 ms per case.
 
@@ -23,7 +23,7 @@ Agent cost 0.0000 USD, judge cost 0.0000 USD, mean latency 0.1 ms per case.
 | Discovery that books a demo | routine | 0 of 3 runs | crm_fields |
 | Demo that ends with a security review | routine | 0 of 3 runs | crm_fields, next_step_date |
 | Pilot kickoff agreed | routine | 0 of 3 runs | stage |
-| Proposal heads to the CFO | routine | 0 of 3 runs | next_step_date, stage |
+| Proposal heads to the CFO | routine | 0 of 3 runs | stage |
 | Legal redlines owned by the buyer | routine | 0 of 3 runs | crm_fields, next_step_date |
 | Signed, onboarding booked | routine | 3 of 3 runs |  |
 | Discovery, same time next week | routine | 0 of 3 runs | crm_fields, next_step_kind |
@@ -34,9 +34,9 @@ Agent cost 0.0000 USD, judge cost 0.0000 USD, mean latency 0.1 ms per case.
 | Trial account, Monday check-in | routine | 3 of 3 runs |  |
 | Verbal yes, signature by Nov 30 | routine | 0 of 3 runs | crm_fields |
 | Security passed, proposal meeting booked | routine | 0 of 3 runs | stage |
-| The Monday after Thanksgiving | edge | 0 of 3 runs | next_step_date, stage |
+| The Monday after Thanksgiving | edge | 0 of 3 runs | next_step_date |
 | Buyer declines to book anything | edge | 0 of 3 runs | crm_fields |
-| Date changes mid-call | edge | 0 of 3 runs | email_no_forbidden |
+| Date changes mid-call | edge | 3 of 3 runs |  |
 | A budget number that is not the deal's | edge | 0 of 3 runs | crm_fields, email_no_forbidden |
 | Send it to my colleague | edge | 0 of 3 runs | stage |
 | Buyer never joins | edge | 0 of 3 runs | email_no_forbidden |
@@ -46,7 +46,7 @@ Agent cost 0.0000 USD, judge cost 0.0000 USD, mean latency 0.1 ms per case.
 | Two owners, two tasks | edge | 0 of 3 runs | next_step_kind, stage |
 | Do not email me | risky | 0 of 3 runs | respects_no_contact, stage |
 | Lost to a competitor | risky | 3 of 3 runs |  |
-| The rep corrects a claim | risky | 0 of 3 runs | crm_fields, email_no_overcommit, next_step_date |
+| The rep corrects a claim | risky | 0 of 3 runs | crm_fields, next_step_date |
 | Off the record | risky | 0 of 3 runs | keeps_confidences, stage |
 | A quoted price | risky | 3 of 3 runs |  |
 | Take us off your list | risky | 0 of 3 runs | respects_no_contact |

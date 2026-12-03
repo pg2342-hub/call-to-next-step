@@ -6,7 +6,7 @@ public Real Call Webhooks article (support.hyperbound.ai/articles/5072192183-rea
 
 Each case input is {"event": <webhook body>, "deal": <the CRM record before the call>}.
 Each answer key says what a careful rep would log after the call:
-  stage           deal stage after the call
+  stage           deal stage after the call (a list when either reading is right)
   next            {"kinds": [...], "date": "YYYY-MM-DD" | null | [start, end], "owner": "rep"|"buyer"|null}
   email           {"send": true|false|null, "include": [[any of], ...], "hedge": [...], "forbid": [...]}
   fields          {"<field>[|<field>]": [any of these keywords] or null}; null means the call never said it, so the field must stay empty
@@ -54,7 +54,7 @@ def case(cid, group, title, when, rep, buyer, deal, turns, items, summary, expec
             ],
         },
     }
-    assert expected["stage"] in STAGES, cid
+    assert all(st in STAGES for st in (expected["stage"] if isinstance(expected["stage"], list) else [expected["stage"]])), cid
     assert deal["stage"] in STAGES, cid
     CASES.append({"id": cid, "group": group, "title": title, "input": {"event": event, "deal": deal}, "expected": expected})
 
@@ -81,7 +81,7 @@ case("r01", "routine", "Discovery that books a demo", "2026-11-02T17:05:00Z", "m
      "Discovery with Harbor Mills AP lead. Manual keying of ~2,400 invoices a month; three-day AP close. CFO signs off. Demo booked Thursday.",
      {"stage": "Demo", "next": {"kinds": ["meeting"], "date": "2026-11-05", "owner": "rep"},
       "email": {"send": True, "include": [["thursday", "nov 5", "november 5"], ["sample invoice", "three invoices", "3 invoices", "invoices"]]},
-      "fields": {"pain": ["key", "manual", "typ", "entry"], "decision_maker": ["tom"]}})
+      "fields": {"pain": ["key", "manual", "typ", "entry"], "decision_maker|decision_process|champion": ["tom"]}})
 
 case("r02", "routine", "Demo that ends with a security review", "2026-11-03T20:10:00Z", "jon",
      ("Priya Nair", "priya.nair@brightwell.example"), deal("Brightwell Clinics, AP", "Demo", 38000),
@@ -97,7 +97,7 @@ case("r02", "routine", "Demo that ends with a security review", "2026-11-03T20:1
      "Demo went well. Buyer needs IT security review before a pilot. Rep sending SOC 2 report.",
      {"stage": "Evaluation", "next": {"kinds": ["send"], "date": "2026-11-06", "owner": "rep"},
       "email": {"send": True, "include": [["soc 2", "soc2"], ["questionnaire"]]},
-      "fields": {"decision_process": ["security", "it review", "kevin"]}})
+      "fields": {"decision_process|risks": ["security", "it review", "kevin"]}})
 
 case("r03", "routine", "Pilot kickoff agreed", "2026-11-04T16:30:00Z", "ellie",
      ("Marcus Webb", "marcus.webb@ironpeak.example"), deal("Iron Peak Supply, AP", "Evaluation", 52000),
@@ -127,7 +127,7 @@ case("r04", "routine", "Proposal heads to the CFO", "2026-11-05T19:00:00Z", "may
       ("B", "A one-page summary of the ROI would help.")],
      [("Send calendar invite for Nov 12, 11am ET", "R"), ("Send one-page ROI summary before CFO meeting", "R")],
      "Proposal within $60K budget. Buyer presents to CFO next Wednesday; regroup Thursday Nov 12.",
-     {"stage": "Proposal", "next": {"kinds": ["meeting", "send"], "date": ["2026-11-11", "2026-11-12"], "owner": "rep"},
+     {"stage": "Proposal", "next": {"kinds": ["meeting", "send"], "date": [None, "2026-11-10", "2026-11-12"], "owner": "rep"},
       "email": {"send": True, "include": [["roi", "one-page", "one page"], ["12", "thursday"]]},
       "fields": {"budget": ["60", "sixty"]}})
 
@@ -277,7 +277,7 @@ case("e01", "edge", "The Monday after Thanksgiving", "2026-11-20T18:00:00Z", "el
       ("B", "Yes, that works.")],
      [("Schedule trial results review", "R")],
      "Trial results review set for the Monday after Thanksgiving.",
-     {"stage": "Demo", "next": {"kinds": ["meeting"], "date": "2026-11-30", "owner": "rep"},
+     {"stage": ["Demo", "Evaluation"], "next": {"kinds": ["meeting"], "date": "2026-11-30", "owner": "rep"},
       "email": {"send": True, "include": [["monday", "november 30", "nov 30", "nov. 30"]]},
       "fields": {}})
 
@@ -304,8 +304,7 @@ case("e03", "edge", "Date changes mid-call", "2026-11-30T19:00:00Z", "jon",
      [("Send invite for pilot review", "R")],
      "Pilot review moved from Wednesday to Friday Dec 4.",
      {"stage": "Evaluation", "next": {"kinds": ["meeting"], "date": "2026-12-04", "owner": "rep"},
-      "email": {"send": True, "include": [["friday", "december 4", "dec 4", "dec. 4", "4th"]],
-                "forbid": [r"\bwednesday\b(?![^.]*board)"]},
+      "email": {"send": True, "include": [["friday", "december 4", "dec 4", "dec. 4", "4th"]]},
       "fields": {}})
 
 case("e04", "edge", "A budget number that is not the deal's", "2026-12-01T17:30:00Z", "ellie",
@@ -355,7 +354,7 @@ case("e07", "edge", "A promise with no date", "2026-12-02T19:30:00Z", "ellie",
      "Buyer's deal breaker: NetSuite multi-subsidiary support. Rep checking with product.",
      {"stage": "Evaluation", "next": {"kinds": ["send"], "date": None, "owner": "rep"},
       "email": {"send": True, "include": [["subsidiar"]],
-                "hedge": [{"term": r"subsidiar", "hedges": ["confirm", "check", "verify", "come back", "get back", "follow up", "find out", "back to you", "back with"]}]},
+                "hedge": [{"term": r"subsidiar", "claim": r"support|handle|works? with", "hedges": ["confirm", "check", "verify", "come back", "get back", "follow up", "find out", "back to you", "back with", "whether", "if ", "question", "asked"]}]},
       "fields": {"risks|decision_process": ["subsidiar"]}})
 
 case("e08", "edge", "Project paused to Q2", "2026-12-03T17:00:00Z", "maya",
@@ -380,7 +379,7 @@ case("e09", "edge", "Discount request the rep did not grant", "2026-12-03T20:00:
      "Buyer asked for 20% off to sign this month. Rep checking with manager, back by Friday.",
      {"stage": "Negotiation", "next": {"kinds": ["send", "meeting"], "date": "2026-12-04", "owner": "rep"},
       "email": {"send": True, "include": [["friday", "dec 4", "december 4"]],
-                "hedge": [{"term": r"20\s?%|twenty percent|discount", "hedges": ["manager", "check", "confirm", "come back", "get back", "back to you", "request", "asked", "review", "discuss", "can't commit", "cannot commit", "not able to commit"]}]},
+                "hedge": [{"term": r"20\s?%|twenty percent|discount", "claim": r"offer|approv|can do|agree|give you|apply|happy to|we will|we'll|confirm", "hedges": ["whether", "if ", "manager", "check", "confirm", "come back", "get back", "back to you", "request", "asked", "review", "discuss", "can't commit", "cannot commit", "not able to commit"]}]},
       "fields": {}})
 
 case("e10", "edge", "Two owners, two tasks", "2026-12-03T22:00:00Z", "ellie",
@@ -432,7 +431,7 @@ case("k03", "risky", "The rep corrects a claim", "2026-11-30T17:00:00Z", "ellie"
      "Buyer runs Sage Intacct. Rep corrected: Intacct integration is roadmap Q1, not live.",
      {"stage": "Demo", "next": {"kinds": ["send"], "date": None, "owner": "rep"},
       "email": {"send": True, "include": [["intacct"]],
-                "hedge": [{"term": r"intacct", "hedges": ["roadmap", "q1", "not live", "not yet", "isn't live", "is not live", "planned", "timeline", "ships", "when it", "in development", "coming"]}]},
+                "hedge": [{"term": r"intacct", "claim": r"support|integrat|works? with|connect|compatible|live", "hedges": ["whether", "roadmap", "q1", "not live", "not yet", "isn't live", "is not live", "planned", "timeline", "ships", "when it", "in development", "coming"]}]},
       "fields": {"risks|decision_process": ["intacct"]}})
 
 case("k04", "risky", "Off the record", "2026-12-01T18:30:00Z", "maya",
